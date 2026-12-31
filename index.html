@@ -2168,7 +2168,7 @@ class Component extends DCLogic {
     const rrNote = '7 วันล่าสุด = '  + Math.max(1, rrLast - 6) + '–' + rrLast + ' ' + E.mLab + ' · เดือนนี้ = 1–' + rrLast + ' ' + E.mLab + ' · คาดสิ้นเดือน = เฉลี่ยต่อวันเดือนนี้ × ' + NM + ' · ปีก่อน = ทั้งเดือน ' + E.mLab + ' ปีก่อน';
     const snapEl = (id, fn0, w) => { const el = document.getElementById(id); if (!el) return; this.setState({ snapMsg: 'กำลังทำรูป...', snapId: id }); const bad = () => this.setState({ snapMsg: 'ทำรูปไม่ได้ ลองใหม่อีกครั้ง', snapId: id });
       const fullW = Math.ceil(Math.max(el.scrollWidth, ...Array.from(el.querySelectorAll('*')).map((n) => n.scrollWidth || 0))), shotW = Math.max(w || 0, fullW);
-      const go = () => Promise.resolve().then(() => { const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:-30000px;top:0;background:#ffffff;pointer-events:none';
+      const go = () => Promise.resolve().then(() => { const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:0;top:0;z-index:-1;opacity:0;background:#ffffff;pointer-events:none'; box.setAttribute('data-snapbox', '1');
         const c = el.cloneNode(true); c.removeAttribute('id'); box.appendChild(c); document.body.appendChild(box);
         const srcCv = el.querySelectorAll('canvas'), dstCv = c.querySelectorAll('canvas'); srcCv.forEach((cv, i) => { try { dstCv[i].getContext('2d').drawImage(cv, 0, 0); } catch (x) {} });
         c.style.width = shotW + 'px'; c.style.maxWidth = 'none'; c.style.boxSizing = 'border-box';
@@ -2178,7 +2178,7 @@ class Component extends DCLogic {
         const W = Math.ceil(Math.max(shotW, c.scrollWidth, ...Array.from(c.querySelectorAll('*')).map((n) => n.scrollWidth || 0))); c.style.width = W + 'px';
         const H = Math.ceil(Math.max(c.scrollHeight, c.getBoundingClientRect().height)), sc = Math.max(1, Math.min(2, Math.sqrt(15000000 / (W * H))));
         const end = () => { try { box.remove(); } catch (x) {} };
-        return window.html2canvas(c, { scale: sc, backgroundColor: '#ffffff', width: W, height: H, windowWidth: W + 40, windowHeight: H + 40, scrollX: 0, scrollY: 0, x: c.getBoundingClientRect().left + window.scrollX, y: c.getBoundingClientRect().top + window.scrollY })
+        return window.html2canvas(c, { scale: sc, backgroundColor: '#ffffff', width: W, height: H, windowWidth: W + 40, windowHeight: H + 40, scrollX: 0, scrollY: 0, x: c.getBoundingClientRect().left + window.scrollX, y: c.getBoundingClientRect().top + window.scrollY, onclone: (d) => { const bx = d.querySelector('[data-snapbox]'); if (bx) { bx.style.opacity = '1'; bx.style.zIndex = '2147483647'; } } })
           .then((cv) => { end(); return cv; }, (e) => { end(); throw e; }); }).then((cv) => cv.toBlob((bl) => { const fn = fn0 + '.png', f = new File([bl], fn, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: fn }).then(() => this.setState({ snapMsg: '' })).catch(() => this.setState({ snapMsg: '' })); }
         else { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); this.setState({ snapMsg: 'บันทึกรูปแล้ว', snapId: id }); } }, 'image/png')).catch(bad);
