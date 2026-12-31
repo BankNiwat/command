@@ -117,7 +117,9 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 </div>
 </sc-if>
 
-<div role="group" aria-label="ดูแบบ" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:14px;color:#4a555c"><span>{{authLab}}</span><sc-if value="{{isAdminBr}}" hint-placeholder-val="{{false}}"><label for="brpick" style="margin-left:6px">สาขาที่ดู</label><select id="brpick" onChange="{{brPick.on}}" style="font:inherit;font-size:14px;min-height:40px;padding:4px 8px;border:1px solid #9aa7ae;border-radius:8px;background:#fff"><sc-for list="{{brPick.opts}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}" selected="{{o.sel}}">{{o.l}}</option></sc-for></select></sc-if><button type="button" onClick="{{logout}}" style="font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:20px;cursor:pointer;border:1px solid #9aa7ae;background:#fff;color:#121212">ออกจากระบบ</button></div>
+<div role="group" aria-label="ดูแบบ" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:14px;color:#4a555c"><span>{{authLab}}</span><sc-if value="{{isAdminBr}}" hint-placeholder-val="{{false}}"><label for="brpick" style="margin-left:6px">สาขาที่ดู</label><select id="brpick" onChange="{{brPick.on}}" style="font:inherit;font-size:14px;min-height:40px;padding:4px 8px;border:1px solid #9aa7ae;border-radius:8px;background:#fff"><sc-for list="{{brPick.opts}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}" selected="{{o.sel}}">{{o.l}}</option></sc-for></select></sc-if><label for="vwY" style="margin-left:6px">ดูย้อนหลัง</label><select id="vwY" onChange="{{G.vw.pickY}}" style="font:inherit;font-size:14px;min-height:40px;padding:4px 8px;border:1px solid #9aa7ae;border-radius:8px;background:#fff"><sc-for list="{{G.vw.years}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}" selected="{{o.sel}}">{{o.l}}</option></sc-for></select><label class="sr" for="vwM">เดือน</label><select id="vwM" onChange="{{G.vw.pickM}}" style="font:inherit;font-size:14px;min-height:40px;padding:4px 8px;border:1px solid #9aa7ae;border-radius:8px;background:#fff"><sc-for list="{{G.vw.months}}" as="o" hint-placeholder-count="12"><option value="{{o.v}}" selected="{{o.sel}}">{{o.l}}</option></sc-for></select><button type="button" onClick="{{logout}}" style="font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:20px;cursor:pointer;border:1px solid #9aa7ae;background:#fff;color:#121212">ออกจากระบบ</button></div>
+<sc-if value="{{G.vw.past}}" hint-placeholder-val="{{false}}"><div role="status" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#e8f3ec;border:1px solid #1e5a3a;border-radius:12px;padding:10px 14px;margin:0 0 16px"><span style="font-size:15px"><b>กำลังดูย้อนหลัง: {{G.vw.lab}}</b> · ทุกหน้าคิดเหมือนเป็นสิ้นเดือนนั้น</span><button type="button" onClick="{{G.vw.now}}" style="font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:20px;cursor:pointer;border:0;background:#1e5a3a;color:#fff">กลับเดือนปัจจุบัน</button></div></sc-if>
+<sc-if value="{{G.vw.isSum}}" hint-placeholder-val="{{false}}"><section style="border:1px solid #d6dde1;border-radius:14px;padding:14px;margin:0 0 16px"><h3 style="font-size:17px;margin:0 0 4px">ยอด {{G.vw.lab}} (สรุปรายหมวด)</h3><p style="margin:0 0 8px;font-size:13px;color:#4a555c">ปีที่เก่ากว่า 3 ปีเก็บไว้เป็นยอดรวมรายเดือนต่อหมวด (บาทกับชิ้น) หน้าอื่นจึงไม่มีรายละเอียดของเดือนนี้</p><div style="overflow-x:auto"><table class="t" style="width:100%;min-width:420px"><thead><tr><th scope="col" style="text-align:left">หมวด</th><th scope="col">บาท</th><th scope="col">ชิ้น</th></tr></thead><tbody><sc-for list="{{G.vw.sum.rows}}" as="r" hint-placeholder-count="5"><tr><th scope="row">{{r.c}}</th><td class="n">{{r.b}}</td><td class="n">{{r.u}}</td></tr></sc-for></tbody><tfoot><tr><th scope="row">รวม</th><td class="n">{{G.vw.sum.tb}}</td><td class="n">{{G.vw.sum.tu}}</td></tr></tfoot></table></div></section></sc-if>
 <sc-if value="{{isAnal}}" hint-placeholder-val="{{false}}"><h2 style="font-family:'Noto Serif Thai',serif;font-size:24px;margin:0 0 8px">วิเคราะห์</h2><div role="group" aria-label="เมนูวิเคราะห์" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px"><sc-for list="{{anaMenu}}" as="m" hint-placeholder-count="5"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border:1px solid #121212;border-radius:22px;cursor:pointer;background:{{m.bg}};color:{{m.fg}}">{{m.l}}</button></sc-for></div></sc-if>
 <sc-if value="{{isAction}}" hint-placeholder-val="{{false}}">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px"><h3 style="font-size:22px;margin:0 auto 0 0">แอกชัน · Store · Staff · Stock</h3><span role="status" style="font-size:14px;color:#4a555c">{{actp.msg}}</span><button type="button" onClick="{{actp.exportPptx}}" style="font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;cursor:pointer;border:0;background:#121212;color:#ffffff">Export สไลด์ (Keynote)</button></div>
@@ -705,9 +707,9 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 <sc-if value="{{tgt.hasNoTg}}" hint-placeholder-val="{{false}}"><p style="margin:0 0 10px;font-size:14px;color:#8f4b00">{{tgt.noTgTxt}}</p></sc-if>
 <div role="group" aria-label="เลือกพนักงาน" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px"><sc-for list="{{tgt.who}}" as="c" hint-placeholder-count="9"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:22px;cursor:pointer;border:1px solid #9aa7ae;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for></div>
 <div style="border:1px solid #d6dde1;border-radius:16px;padding:16px">
-<p style="margin:0 0 10px;font-size:18px;font-weight:700">3. เป้ารายคน <span style="font-size:13px;font-weight:400;color:#4a555c">{{tgt.month}} · ทุกคน เรียงตามรายชื่อพนักงาน</span></p>
+<p style="margin:0 0 10px;font-size:18px;font-weight:700">3. เป้ารายคน <span style="font-size:13px;font-weight:400;color:#4a555c">{{tgt.month}} · ทุกคน เรียงตามรายชื่อพนักงาน</span></p><div style="background:#f3f6f8;border-radius:12px;padding:12px;margin:0 0 12px"><p style="margin:0 0 4px;font-size:15px;font-weight:700">แบ่งจากเป้ารวมร้าน</p><p style="margin:0 0 8px;font-size:13px;color:#4a555c">วางเป้ารวมของร้านแต่ละหมวด ตั้ง % หลังชื่อแต่ละคนในตาราง แล้วกดแบ่ง เว็บจะคูณให้ (เป้ารวม × %) หรือกดเกลี่ยเท่ากัน หมวดที่เป้ารวมเป็น 0 จะไม่ถูกเปลี่ยน · แบ่งแล้วยังแก้ตัวเลขรายคนในตารางเองได้</p><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end"><sc-for list="{{tgt.split.tot}}" as="x" hint-placeholder-count="7"><div><label for="{{x.id}}" style="display:block;font-size:13px;font-weight:600;margin:0 0 2px">{{x.lab}}</label><input id="{{x.id}}" type="text" inputmode="numeric" value="{{x.val}}" onChange="{{x.on}}" style="font:inherit;font-size:15px;width:120px;min-height:44px;box-sizing:border-box;padding:6px 8px;border:1px solid #9aa7ae;border-radius:8px;text-align:right;background:#fff"></div></sc-for><button type="button" onClick="{{tgt.split.go}}" style="font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;cursor:pointer;border:0;background:#1e5a3a;color:#fff">แบ่งตาม %</button><button type="button" onClick="{{tgt.split.even}}" style="font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;cursor:pointer;border:1px solid #1e5a3a;background:#fff;color:#1e5a3a">เกลี่ยเท่ากัน</button></div><p style="margin:8px 0 0;font-size:14px">รวม % ทุกคน <b style="color:{{tgt.split.pctC}}">{{tgt.split.pctSum}}</b> <span style="color:{{tgt.split.pctC}}">· {{tgt.split.pctNote}}</span></p><sc-if value="{{tgt.split.hasMsg}}" hint-placeholder-val="{{false}}"><p style="margin:6px 0 0;font-size:14px;color:#1a7f37;font-weight:600">✓ {{tgt.split.msg}}</p></sc-if></div>
 <div style="overflow-x:auto"><table class="t" style="width:100%;min-width:1040px"><thead><tr><th scope="col" style="text-align:left;position:sticky;left:0;z-index:2;background:#fff">พนักงาน</th><sc-for list="{{tgt.heads}}" as="h" hint-placeholder-count="7"><th scope="col">{{h.c}}<div style="font-size:11px;font-weight:400">({{h.u}})</div></th></sc-for><th scope="col">เป้ารวม<div style="font-size:11px;font-weight:400">(6 หมวด)</div></th></tr></thead><tbody>
-<sc-for list="{{tgt.edRows}}" as="r" hint-placeholder-count="9"><tr style="background:{{r.sel}}"><th scope="row" style="text-align:left;white-space:nowrap;position:sticky;left:0;z-index:1;background:{{r.thBg}}">{{r.name}}<div style="font-size:12px;font-weight:400;color:#4a555c">{{r.sid}}</div></th><sc-for list="{{r.cells}}" as="x" hint-placeholder-count="7"><td><label class="sr" for="{{x.id}}">{{x.lab}}</label><input id="{{x.id}}" type="text" inputmode="numeric" value="{{x.val}}" onChange="{{x.on}}" style="font:inherit;font-size:15px;width:100px;min-height:44px;box-sizing:border-box;padding:6px 8px;border:1px solid #9aa7ae;border-radius:8px;text-align:right;background:#fff;color:#121212"><div style="font-size:12px;color:#2e6f8e;font-weight:600">{{x.m}}</div></td></sc-for><td class="n" style="font-weight:700">{{r.tot}}<div style="font-size:12px;color:#2e6f8e;font-weight:600">{{r.tm}}</div></td></tr></sc-for>
+<sc-for list="{{tgt.edRows}}" as="r" hint-placeholder-count="9"><tr style="background:{{r.sel}}"><th scope="row" style="text-align:left;white-space:nowrap;position:sticky;left:0;z-index:1;background:{{r.thBg}}">{{r.name}}<div style="font-size:12px;font-weight:400;color:#4a555c">{{r.sid}}</div><div style="display:flex;align-items:center;gap:4px;margin-top:4px;font-weight:400"><label for="{{r.pid}}" style="font-size:12px;color:#4a555c">แบ่ง</label><input id="{{r.pid}}" type="text" inputmode="decimal" value="{{r.pct}}" onChange="{{r.onPct}}" style="font:inherit;font-size:14px;width:58px;min-height:36px;box-sizing:border-box;padding:4px 6px;border:1px solid #9aa7ae;border-radius:8px;text-align:right"><span style="font-size:13px">%</span></div></th><sc-for list="{{r.cells}}" as="x" hint-placeholder-count="7"><td><label class="sr" for="{{x.id}}">{{x.lab}}</label><input id="{{x.id}}" type="text" inputmode="numeric" value="{{x.val}}" onChange="{{x.on}}" style="font:inherit;font-size:15px;width:100px;min-height:44px;box-sizing:border-box;padding:6px 8px;border:1px solid #9aa7ae;border-radius:8px;text-align:right;background:#fff;color:#121212"><div style="font-size:12px;color:#2e6f8e;font-weight:600">{{x.m}}</div></td></sc-for><td class="n" style="font-weight:700">{{r.tot}}<div style="font-size:12px;color:#2e6f8e;font-weight:600">{{r.tm}}</div></td></tr></sc-for>
 </tbody></table></div>
 <button type="button" onClick="{{tgt.save}}" style="font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 20px;border-radius:10px;cursor:pointer;border:0;background:#121212;color:#ffffff;margin-top:12px">บันทึกเป้า</button>
 <sc-if value="{{tgt.hasSaved}}" hint-placeholder-val="{{false}}"><p style="margin:8px 0 0;font-size:14px;color:#1a7f37;font-weight:600">✓ {{tgt.saved}}</p></sc-if>
@@ -1040,8 +1042,8 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 <sc-if value="{{isManual}}" hint-placeholder-val="{{false}}">
 <div style="max-width:860px;font-size:15px;color:#121212">
 <p style="background:#f3edfb;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px">เห็นเฉพาะแอดมินและผู้จัดการ · ไฟล์ PDF ของคู่มือนี้ และไฟล์ส่วนเสริม 2 ตัว ขอได้จากโมลี่ (เก็บไว้ชุดเดียวชื่อ Command-ไฟล์ย้ายคอม.zip)</p>
-<h2 style="font-family:'Noto Serif Thai',serif;font-size:24px;margin:0 0 4px">คู่มือย้ายไปใช้คอมเครื่องใหม่</h2>
-<p style="margin:0 0 12px;color:#4a555c;font-size:14px">Command · Studio 7 Robinson Suphanburi สาขา 272 · ฉบับวันที่ 30 ธันวาคม 2026</p>
+<h2 style="font-family:'Noto Serif Thai',serif;font-size:24px;margin:0 0 4px">คู่มือ Command: ย้ายคอมใหม่ · บอต NIWAT · การใช้งาน</h3>
+<p style="margin:0 0 12px;color:#4a555c;font-size:14px">Command · Studio 7 Robinson Suphanburi สาขา 272 · ฉบับวันที่ 31 ธันวาคม 2026</p>
 
 <div style="background:#eaf3f7;border-radius:12px;padding:10px 14px;margin:0 0 8px">
 <p><b>สรุปสั้น ๆ ก่อนเริ่ม</b></p>
@@ -1092,7 +1094,14 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 <li>ช่อง <b>Web App URL ของสคริปต์ชีต</b>: วาง URL ของ TradeIn ที่ได้จากส่วนที่ 2</li>
 <li>ช่อง <b>รหัสลับ</b>: พิมพ์คำของ TI_SECRET</li>
 <li>ช่อง <b>เวลาดึงทุกวัน</b>: ตั้งเวลาที่คอมเปิดอยู่ เช่น หลังปิดร้าน</li>
-<li>กด <b>บันทึก</b></li>
+<li>ช่อง <b>ชื่อผู้ใช้ TechSwop</b> และ <b>รหัสผ่าน TechSwop</b> (มีตั้งแต่รุ่น 1.1): พิมพ์บัญชี TechSwop ของสาขาครั้งเดียว ช่องรหัสผ่านไม่แสดงตัวอักษร และเก็บไว้ในส่วนเสริมของคอมเครื่องนี้เท่านั้น ไม่ได้ส่งไปที่ชีต</li>
+<li>กด <b>บันทึก</b> แล้วกด <b>ดึงตอนนี้</b> หนึ่งครั้งเพื่อทดลอง</li></ol>
+<p style="background:#fff6e5;border-radius:10px;padding:8px 12px;font-size:14px">รุ่น 1.1: ถ้า TechSwop หลุดล็อกอิน ส่วนเสริมจะล็อกอินให้เองแล้วดึงต่อ และรอหน้าเว็บโหลดได้นานสุด 40 วินาที (รุ่นเก่ารอแค่ 8 วินาที) สาขาอื่นใช้ส่วนเสริมตัวเดียวกัน แค่ใส่ URL รหัสลับ และบัญชี TechSwop ของสาขาตัวเอง</p>
+<p><b>อัปเดตจากรุ่นเก่าเป็นรุ่น 1.1</b></p>
+<ol style="margin:0 0 8px;padding-left:24px;line-height:1.7">
+<li>แตกไฟล์ <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">tradein-sync-extension.zip</code> ทับโฟลเดอร์ <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">tradein-sync</code> เดิม (ถ้า Windows สร้างโฟลเดอร์ใหม่ที่มี (2) ต่อท้าย ให้คัดลอกไฟล์ข้างในไปวางทับในโฟลเดอร์เดิมแทน)</li>
+<li>เปิด <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">chrome://extensions</code> แล้วกดรูปลูกศรวน (โหลดซ้ำ) ที่การ์ด TradeIn Sync 272</li>
+<li>กดไอคอน TradeIn Sync 272 กรอกช่องชื่อผู้ใช้และรหัสผ่าน TechSwop กด <b>บันทึก</b> แล้วกด <b>ดึงตอนนี้</b></li>
 </ol>
 
 <h3 style="font-size:18px;margin:22px 0 8px;padding-top:10px;border-top:1px solid #d6dde1">ส่วนที่ 5 · ตั้งค่า Demo Sync 272</h3>
@@ -1106,7 +1115,7 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 
 <h3 style="font-size:18px;margin:22px 0 8px;padding-top:10px;border-top:1px solid #d6dde1">ส่วนที่ 6 · ล็อกอินเว็บต้นทาง แล้วดึงครั้งแรก</h3>
 <ol style="margin:0 0 8px;padding-left:24px;line-height:1.7">
-<li>ใน Chrome ตัวเดียวกัน เปิดแท็บใหม่ เข้าเว็บ TechSwop แล้วล็อกอินด้วยบัญชีของคุณเอง</li>
+<li>TechSwop: ถ้ากรอกชื่อผู้ใช้กับรหัสผ่านในส่วนที่ 4 แล้ว ไม่ต้องล็อกอินเอง ส่วนเสริมล็อกอินให้ (ถ้ายังไม่กรอก ให้เปิดเว็บ TechSwop แล้วล็อกอินในแท็บใหม่ของ Chrome ตัวเดียวกัน)</li>
 <li>เปิดอีกแท็บ เข้าเว็บ Demo (com7tracking) แล้วล็อกอิน</li>
 <li>กดไอคอน TradeIn Sync 272 แล้วกด <b>ดึงตอนนี้</b> รอจนช่องสถานะบอกว่าเสร็จ</li>
 <li>กดไอคอน Demo Sync 272 แล้วกด <b>ดึงตอนนี้</b> รอจนเสร็จ</li>
@@ -1123,7 +1132,7 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 
 <h3 style="font-size:18px;margin:22px 0 8px;padding-top:10px;border-top:1px solid #d6dde1">ส่วนที่ 8 · ปัญหาที่เจอบ่อยและวิธีแก้</h3>
 <ul style="margin:0 0 8px;padding-left:24px;line-height:1.7">
-<li><b>TechSwop หลุดล็อกอินเอง</b>: เข้าเว็บ TechSwop ล็อกอินใหม่ แล้วกด ดึงตอนนี้ ที่ TradeIn Sync 272</li>
+<li><b>TechSwop หลุดล็อกอินเอง</b>: รุ่น 1.1 ล็อกอินให้เอง ถ้ายังดึงไม่ได้ ให้เช็กชื่อผู้ใช้และรหัสผ่านในส่วนเสริม (ถ้าเปลี่ยนรหัส TechSwop ต้องพิมพ์ใหม่ในส่วนเสริมด้วย) แล้วกด ดึงตอนนี้</li>
 <li><b>ขึ้นว่ารหัสลับไม่ถูก (wrong secret)</b>: เช็กคำในช่องรหัสลับกับบรรทัด TI_SECRET หรือ DM_SECRET ในสคริปต์ ต้องเหมือนกันทุกตัวอักษร</li>
 <li><b>วันไหนคอมปิดหรือปิด Chrome อยู่ตอนถึงเวลา</b>: เปิด Chrome แล้วกด ดึงตอนนี้ เองหนึ่งครั้ง</li>
 <li><b>ส่วนเสริมหายหรือขึ้นข้อผิดพลาด</b>: เช็กว่าโฟลเดอร์ที่แตกไว้ยังอยู่ ถ้าย้ายโฟลเดอร์ ให้ลบส่วนเสริมใน chrome://extensions แล้วทำส่วนที่ 3 ใหม่</li>
@@ -1137,16 +1146,64 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 <li>ออกจากระบบ TechSwop, เว็บ Demo และบัญชี Google ในเครื่องเก่า ถ้าจะไม่ใช้เครื่องนั้นแล้ว</li>
 </ol>
 
+<h3 style="font-size:18px;margin:22px 0 8px;padding-top:10px;border-top:1px solid #d6dde1">ส่วนที่ 10 · บอต NIWAT ใน LINE</h3>
+<p>NIWAT (ชื่อใน LINE: นิวัติ กำลังทำงาน) ตอบยอดของเว็บ Command เป็น<b>รูปแนวตั้งขนาดมือถือ</b> กดค้างที่รูปแล้วส่งต่อได้ ใต้คำตอบมีปุ่มลัดให้แตะต่อ และในแชต 1:1 กับบอตมีเมนูด้านล่างแชต 6 ปุ่ม</p>
+<p><b>อนุญาตห้อง (แอดมินทำ)</b></p>
+<ol style="margin:0 0 8px;padding-left:24px;line-height:1.7">
+<li>เชิญบอตเข้ากลุ่ม หรือเพิ่มเพื่อนแล้วแชต 1:1 จากนั้นพิมพ์อะไรก็ได้ 1 ครั้ง บอตจะจดห้องลงแท็บ <b>LINE บอต เว็บ</b> ในชีตหลัก (ยังไม่ตอบ)</li>
+<li>ในแท็บนั้น พิมพ์ในคอลัมน์ E ของแถวห้องนั้น: <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">272</code> = ดูสาขา 272 · <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">272,โซน</code> = สาขา 272 และคำสั่งโซน · <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">ทั้งหมด</code> = ทุกสาขาและโซน · เว้นว่าง = บอตไม่ตอบห้องนี้</li>
+</ol>
+<p><b>คำสั่ง</b> (ไม่ใส่รหัสสาขา = สาขาของห้อง หรือสาขาหลัก)</p>
+<ul style="margin:0 0 8px;padding-left:24px;line-height:1.7">
+<li><code style="background:#f1f3f4;padding:0 4px;border-radius:4px">เมนู</code>: รายการคำสั่งทั้งหมด แยกหมวดตามแท็บของเว็บ พร้อมปุ่มลัด</li>
+<li><code style="background:#f1f3f4;padding:0 4px;border-radius:4px">ภาพรวมร้าน 272</code>: ยอดเทียบเป้า ยอดวันล่าสุด แยกหมวด เครื่องและซิม KPI ต่อ iPhone 7 วันล่าสุด และพนักงานเรียงยอด</li>
+<li><code style="background:#f1f3f4;padding:0 4px;border-radius:4px">รายพนักงาน 272</code>: ตารางเรียงยอดทุกคน แล้วการ์ดรายคน ใต้คำตอบมีปุ่มชื่อพนักงานให้แตะดูทีละคน</li>
+<li><code style="background:#f1f3f4;padding:0 4px;border-radius:4px">พนักงาน 272 12345</code>: การ์ดของพนักงานรหัสนั้นคนเดียว พร้อมอันดับและ KPI (ห้องที่ดูได้สาขาเดียวพิมพ์ <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">พนักงาน 12345</code> ได้) รหัส 10562 นับในยอดร้านอย่างเดียว จึงไม่มีการ์ดรายคน</li>
+<li><code style="background:#f1f3f4;padding:0 4px;border-radius:4px">KPI 272</code>: เครื่องและซิม KPI ต่อ iPhone และการ์ด KPI ทุกใบที่ตั้งไว้บนเว็บ</li>
+<li><code style="background:#f1f3f4;padding:0 4px;border-radius:4px">CH / PC 272</code>: Challenge ทุกอันที่ตั้งบนเว็บ บอกขาดอีกเท่าไรรายคน</li>
+<li><code style="background:#f1f3f4;padding:0 4px;border-radius:4px">วิเคราะห์ 272</code>: ภาพรวม ต้องเร่ง ยังไม่ดี โอกาส ใต้คำตอบมีปุ่มเมนูย่อย เช่น Insight สถานการณ์ Run Rate Traffic สรุป Action</li>
+<li>ชื่อเมนูย่อยหรือหัวข้อการ์ดใดก็ได้บนเว็บ เช่น <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">Insight 272</code> <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">Run Rate 272</code> <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">ตารางงาน 272</code> <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">ตั้งเป้า 272</code> <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">แยกตามหมวด 272</code></li>
+<li>โซน (ห้องที่ใส่ โซน หรือ ทั้งหมด): <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">ภาพรวมโซน</code> <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">รายสาขา</code> <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">KPI โซน</code> <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">วิเคราะห์โซน</code></li>
+</ul>
+<p><b>บรรทัดเล็กใต้ตัวเลข</b> ในทุกรูปที่มีเป้า: <i>ต้องทำเพิ่ม X · วันละ Y</i> (ยอดที่ขาดถึงเป้า หารวันที่เหลือของเดือน) ตามด้วย <i>MoM</i> (เทียบเดือนก่อนช่วงวันเดียวกัน) และ <i>YoY</i> (เทียบปีก่อนช่วงวันเดียวกัน) ถ้าถึงเป้าแล้วขึ้น ✓ ถึงเป้าแล้ว รูปที่ไม่มีเป้าแสดงแค่ MoM และ YoY</p>
+<p style="background:#fff6e5;border-radius:10px;padding:8px 12px;font-size:14px">แท็บหรือการ์ดที่เพิ่มบนเว็บทีหลัง สั่งบอตได้เองโดยไม่ต้องแก้บอต: ทุกครั้งที่มีคนเปิดเว็บ Command หน้าเว็บส่งหัวข้อและตัวเลขทุกแท็บไปเก็บไว้ให้บอต (รูปจากส่วนนี้บอกเวลา จากเว็บ HH:MM) ถ้าวางยอดในชีตตรง ๆ ไม่ผ่านเว็บ ให้เปิดเว็บ 1 ครั้งเพื่ออัปเดต ส่วนภาพรวมร้าน รายพนักงาน พนักงาน CH / PC วิเคราะห์ และโซน บอตคิดเองจากชีตทุกครั้งที่สั่ง</p>
+<p><b>ตั้งครั้งแรก (แอดมิน ทำครั้งเดียว)</b></p>
+<ol style="margin:0 0 8px;padding-left:24px;line-height:1.7">
+<li>ในโปรเจกต์ Apps Script ของ Command: Script Properties มี <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">LINE_TOKEN</code> <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">BOT_KEY</code> <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">COMMAND_URL</code> และ Webhook ใน LINE Developers เป็นลิงก์ /exec ต่อท้ายด้วย <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">?k=</code> ตามด้วยคำของ BOT_KEY</li>
+<li>เพิ่มบริการ <b>Google Slides API</b> (บริการ +) แล้วรันฟังก์ชัน <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">nwSetupImages</code> 1 ครั้ง (สร้างโฟลเดอร์รูป ไฟล์สไลด์แนวตั้ง และตัวลบรูปเก่าทุกชั่วโมง)</li>
+<li>รันฟังก์ชัน <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">nwSetupMenu</code> 1 ครั้ง เพื่อตั้งเมนูด้านล่างแชต ไม่ต้องรันใหม่เมื่อเว็บมีแท็บใหม่ เพราะปุ่ม เมนูทั้งหมด อ่านจากหน้าเว็บทุกครั้ง</li>
+</ol>
+<p><b>ปัญหาที่เจอบ่อย</b></p>
+<ul style="margin:0 0 8px;padding-left:24px;line-height:1.7">
+<li><b>บอตไม่ตอบ</b>: เช็กคอลัมน์ E ของห้องในแท็บ LINE บอต เว็บ ว่าไม่ว่าง</li>
+<li><b>ได้การ์ดแทนรูป</b>: ดูสาเหตุใน Script Properties ชื่อ <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">NW_LAST_ERR</code></li>
+<li><b>รูปยังเป็นแนวนอน</b>: ดู <code style="background:#f1f3f4;padding:0 4px;border-radius:4px">NW_PRES_P_ERR</code> ถ้าบอตสร้างไฟล์แนวตั้งไม่ได้ ให้เปิดไฟล์ NIWAT รูปการ์ด (ห้ามลบ) ในโฟลเดอร์ NIWAT รูป แล้วไปที่ ไฟล์ &gt; ตั้งค่าหน้า &gt; กำหนดเอง 9 x 16 บอตอ่านขนาดหน้าเอง</li>
+<li><b>สั่งชื่อเมนูย่อยแล้วบอกว่ายังไม่มีข้อมูลหน้าเว็บ</b>: เปิดเว็บ Command ด้วยบัญชีแอดมินหรือผู้จัดการ 1 ครั้ง แล้วสั่งใหม่</li>
+</ul>
+
+<h3 style="font-size:18px;margin:22px 0 8px;padding-top:10px;border-top:1px solid #d6dde1">ส่วนที่ 11 · ดูว่าใครใช้เว็บวันไหน กี่นาที (แอดมิน)</h3>
+<ol style="margin:0 0 8px;padding-left:24px;line-height:1.7">
+<li>ไปที่ <b>ตั้งค่า &gt; การใช้งาน</b> (เห็นเฉพาะแอดมิน)</li>
+<li>เลือกช่วง 7 วัน 30 วัน หรือ 90 วัน ตารางบนเป็นรวมรายผู้ใช้ (รวมเวลา ใช้กี่วัน เข้าระบบกี่ครั้ง ล่าสุดเมื่อไร) ตารางล่างเป็นรายวัน (ช่วงเวลา นาที)</li>
+</ol>
+<p style="background:#fff6e5;border-radius:10px;padding:8px 12px;font-size:14px">นับนาทีที่เปิดหน้าเว็บ Command อยู่ พับจอหรือสลับไปแอปอื่นไม่นับ เปิดหลายหน้าพร้อมกันนับครั้งเดียว เก็บในแท็บ การใช้งาน เว็บ ที่ซ่อนไว้ในชีตหลัก เริ่มนับตั้งแต่วันที่ติดตั้งรุ่นนี้</p>
+
 <h3 style="font-size:18px;margin:22px 0 8px;padding-top:10px;border-top:1px solid #d6dde1">สิ่งที่ไม่ต้องทำใหม่</h3>
 <ul style="margin:0 0 8px;padding-left:24px;line-height:1.7">
 <li>ชีต Daily Report 2026 และไฟล์ย้อนหลัง อยู่ใน Google Drive</li>
 <li>Apps Script ของเว็บ Command, TradeInSync, DemoSync และ BackupDaily อยู่บน Google</li>
 <li>การสำรองชีตทุกคืน (เก็บ 7 ชุดในโฟลเดอร์ Daily Report 272 สำรอง เว็บ) ทำงานบน Google เอง</li>
 <li>ชื่อผู้ใช้และรหัสผ่านของเว็บ Command ไม่เปลี่ยน รหัสแอดมินอยู่ใน Script Properties ส่วนผู้จัดการและพนักงานอยู่ในหน้า ตั้งค่า &gt; ผู้ใช้งาน</li>
+<li>บอต NIWAT ใน LINE ทำงานบน Google กับ LINE เอง ย้ายคอมแล้วไม่ต้องตั้งใหม่</li>
 </ul>
 <p style="background:#fff6e5;border-radius:10px;padding:8px 12px;font-size:14px">ไฟล์ในชุดนี้: tradein-sync-extension.zip, demo-sync-extension.zip (ต้องใช้) และ TradeInSync.gs, DemoSync.gs, BackupDaily.gs (สำเนาสคริปต์ไว้ดูหรือติดตั้งใหม่ รหัสลับในไฟล์เป็นคำตัวอย่าง ไม่ใช่รหัสจริง)</p>
 </div>
 </sc-if>
+<sc-if value="{{isUsage}}" hint-placeholder-val="{{false}}"><section aria-labelledby="usgH" style="border:1px solid #d6dde1;border-radius:14px;padding:14px;margin:0 0 16px"><h3 id="usgH" style="font-size:18px;margin:0 0 4px">การใช้งานเว็บ</h3><p style="margin:0 0 10px;font-size:13px;color:#4a555c">นับนาทีที่เปิดหน้าเว็บ Command อยู่ (พับจอหรือสลับไปแอปอื่นไม่นับ) · เปิดหลายหน้าพร้อมกันนับครั้งเดียว · เห็นเฉพาะแอดมิน · เก็บในแท็บ การใช้งาน เว็บ ที่ซ่อนไว้</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px"><sc-for list="{{usage.days}}" as="x" hint-placeholder-count="3"><button type="button" aria-pressed="{{x.on}}" onClick="{{x.pick}}" style="font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:20px;cursor:pointer;border:1px solid #9aa7ae;background:{{x.bg}};color:{{x.fg}}">{{x.l}}</button></sc-for><button type="button" onClick="{{usage.reload}}" style="font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:20px;cursor:pointer;border:1px solid #9aa7ae;background:#fff;color:#121212">โหลดใหม่</button><span style="font-size:14px;font-weight:600">{{usage.head}}</span></div>
+<sc-if value="{{usage.busy}}" hint-placeholder-val="{{false}}"><p style="margin:0 0 8px;font-size:14px;color:#4a555c">กำลังอ่าน...</p></sc-if><sc-if value="{{usage.hasErr}}" hint-placeholder-val="{{false}}"><p style="margin:0 0 8px;font-size:14px;color:#c8100a">{{usage.err}}</p></sc-if><sc-if value="{{usage.none}}" hint-placeholder-val="{{false}}"><p style="margin:0 0 8px;font-size:14px;color:#4a555c">ยังไม่มีการใช้งานในช่วงนี้</p></sc-if>
+<sc-if value="{{usage.has}}" hint-placeholder-val="{{false}}"><h4 style="font-size:15px;margin:6px 0">รวมรายผู้ใช้</h4><div style="overflow-x:auto"><table class="t" style="width:100%;min-width:620px"><thead><tr><th scope="col" style="text-align:left">ผู้ใช้</th><th scope="col">สาขา</th><th scope="col">ระดับ</th><th scope="col">รวมเวลา</th><th scope="col">ใช้กี่วัน</th><th scope="col">เข้าระบบ</th><th scope="col">ล่าสุด</th></tr></thead><tbody><sc-for list="{{usage.sum}}" as="r" hint-placeholder-count="3"><tr><th scope="row">{{r.u}}</th><td>{{r.b}}</td><td>{{r.lv}}</td><td class="n">{{r.m}}</td><td class="n">{{r.d}}</td><td class="n">{{r.n}}</td><td>{{r.last}}</td></tr></sc-for></tbody></table></div>
+<h4 style="font-size:15px;margin:14px 0 6px">รายวัน</h4><div style="overflow-x:auto"><table class="t" style="width:100%;min-width:620px"><thead><tr><th scope="col" style="text-align:left">วันที่</th><th scope="col" style="text-align:left">ผู้ใช้</th><th scope="col">สาขา</th><th scope="col">ระดับ</th><th scope="col">ช่วงเวลา</th><th scope="col">นาที</th><th scope="col">เข้าระบบ</th></tr></thead><tbody><sc-for list="{{usage.det}}" as="r" hint-placeholder-count="5"><tr><th scope="row">{{r.d}}</th><td style="text-align:left">{{r.u}}</td><td>{{r.b}}</td><td>{{r.lv}}</td><td>{{r.t}}</td><td class="n">{{r.m}}</td><td class="n">{{r.n}}</td></tr></sc-for></tbody></table></div></sc-if></section></sc-if>
 <sc-if value="{{isUsers}}" hint-placeholder-val="{{false}}">
 <h2 style="font-family:'Noto Serif Thai',serif;font-size:24px;margin:0 0 4px">ผู้ใช้งาน (เฉพาะแอดมิน)</h2>
 <p style="margin:0 0 8px;font-size:14px;color:#4a555c;max-width:860px">{{usr.note}}</p>
@@ -1861,6 +1918,15 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
     parse,
     mount(el, templateText, Comp) { mountEl = el; tpl = parse(templateText); inst = new Comp(); root.__dc = inst; render(); return inst; },
     rerender() { render(); },
+    // วาดหน้าแบบไม่แสดงผล (ใช้ทำข้อมูลให้บอต NIWAT): สลับ state ชั่วคราว แล้วคืนค่าเดิม
+    peek(over) {
+      if (!inst) return null;
+      const save = inst.state, ss = inst.setState, rec = [];
+      inst.state = Object.assign({}, save, over || {});
+      inst.setState = function (o) { if (o) rec.push(o); };
+      try { const vals = inst.renderVals(); return { vals, tree: build(tpl, [vals], []), rec }; }
+      finally { inst.state = save; inst.setState = ss; }
+    },
     unmount() { inst = null; if (mountEl) mountEl.innerHTML = ''; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1885,7 +1951,7 @@ class Component extends DCLogic {
     const TG = E.TG, ACT = E.ACT0 - exAmt, FC = ACT / Math.max(1, E.nD) * E.nM;
     const sg = (cur, old) => { const p = Math.round((cur / old - 1) * 100); return (p >= 0 ? '+' : '') + p + '%'; };
     const cnt = { actualM: mil(ACT), actualB: Math.round(ACT).toLocaleString('en-US') + ' บาท', exM: mil(exAmt), exB: exAmt.toLocaleString('en-US') + ' บาท', exN, hasEx: exN > 0,
-      ach: Math.round(ACT / TG * 100) + '%', fc: Math.round(FC / TG * 100) + '%', fcM: mil(FC), gapM: mil(Math.max(0, TG - FC)), perDayM: mil(Math.max(0, TG - ACT) / Math.max(1, E.left)), lmM: mil(LMB), left: E.left, avgDayM: E.avgDayM, lyM: E.lyM, tgM: E.tgM, achC: ACT >= TG * E.nD / E.nM ? '#2e6f8e' : '#c8100a', fcC: FC >= TG ? '#2e6f8e' : '#c8100a', ngM: E.fmt(E.ngAmt) + ' บาท', ngC: E.ngAmt ? '#c8100a' : '#2e6f8e',
+      ach: TG ? Math.round(ACT / TG * 100) + '%' : '–', fc: TG ? Math.round(FC / TG * 100) + '%' : '–', noTg: !TG, fcM: mil(FC), gapM: mil(Math.max(0, TG - FC)), perDayM: mil(Math.max(0, TG - ACT) / Math.max(1, E.left)), lmM: mil(LMB), left: E.left, avgDayM: E.avgDayM, lyM: E.lyM, tgM: E.tgM, achC: ACT >= TG * E.nD / E.nM ? '#2e6f8e' : '#c8100a', fcC: FC >= TG ? '#2e6f8e' : '#c8100a', ngM: E.fmt(E.ngAmt) + ' บาท', ngC: E.ngAmt ? '#c8100a' : '#2e6f8e',
       mom: sg(ACT, LMB), momC: ACT >= LMB ? '#2e6f8e' : '#c8100a', yoy: E.LYB ? sg(ACT, E.LYB) : '–', yoyC: ACT >= E.LYB ? '#2e6f8e' : '#c8100a' };
     const saveEx = (o2, r2) => SS.set('excl272', JSON.stringify(PR.map((x, i) => o2[i] ? { m: x[1], s: (r2[i] || {}).s || '', e: (r2[i] || {}).e || '' } : null).filter(Boolean)));
     const prods = PR.map((x, i) => ({ i, x })).filter(({ x }) => !q || (x[1] + ' ' + x[0]).toLowerCase().includes(q.toLowerCase())).map(({ i, x }) => { const isOff = !!off[i]; const r = rng[i] || {}; const setR = (k) => (e) => { const r2 = Object.assign({}, rng, { [i]: Object.assign({}, r, { [k]: e.target.value }) }); saveEx(off, r2); this.setState({ rng: r2 }); };
@@ -2087,7 +2153,8 @@ class Component extends DCLogic {
     rr.forEach((g) => g.rows.forEach((x) => { const v = stk.q[x.code]; x.stock = v == null ? '–' : String(v); x.stc = v == null ? '#6b7378' : (v < x.min ? '#c8100a' : '#1a7f37'); x.stw = v != null && v < x.min ? '▼ ' : ''; x.rowBg = v != null && v < x.min ? '#fdecea' : 'transparent'; }));
     const rrNote = '7 วันล่าสุด = '  + Math.max(1, rrLast - 6) + '–' + rrLast + ' ' + E.mLab + ' · เดือนนี้ = 1–' + rrLast + ' ' + E.mLab + ' · คาดสิ้นเดือน = เฉลี่ยต่อวันเดือนนี้ × ' + NM + ' · ปีก่อน = ทั้งเดือน ' + E.mLab + ' ปีก่อน';
     const snapEl = (id, fn0, w) => { const el = document.getElementById(id); if (!el) return; this.setState({ snapMsg: 'กำลังทำรูป...', snapId: id }); const bad = () => this.setState({ snapMsg: 'ทำรูปไม่ได้ ลองใหม่อีกครั้ง', snapId: id });
-      const go = () => window.html2canvas(el, { scale: 2, backgroundColor: '#ffffff', windowWidth: w ? w + 100 : 430, onclone: (d) => { const c = d.getElementById(id); if (!c) return; c.querySelectorAll('.snapHd').forEach((n) => { n.style.display = 'block'; }); c.querySelectorAll('.snapBtn').forEach((n) => { n.style.display = 'none'; }); if (c.classList.contains('snapOne')) { c.style.padding = '0 16px 14px'; c.style.border = '0'; } if (w) { c.classList.add('wide'); c.style.width = w + 'px'; c.style.maxWidth = 'none'; } c.querySelectorAll('*').forEach((n) => { const cs = d.defaultView.getComputedStyle(n); if (cs.position === 'sticky') n.style.position = 'static'; if (cs.overflow !== 'visible' || cs.maxHeight !== 'none') { n.style.overflow = 'visible'; n.style.maxHeight = 'none'; } }); } }).then((cv) => cv.toBlob((bl) => { const fn = fn0 + '.png', f = new File([bl], fn, { type: 'image/png' });
+      const fullW = Math.ceil(Math.max(el.scrollWidth, ...Array.from(el.querySelectorAll('*')).map((n) => n.scrollWidth || 0))), shotW = Math.max(w || 0, fullW);
+      const go = () => window.html2canvas(el, { scale: 2, backgroundColor: '#ffffff', windowWidth: Math.max(w ? w + 100 : 430, shotW + 40), onclone: (d) => { const c = d.getElementById(id); if (!c) return; c.style.width = shotW + 'px'; c.style.maxWidth = 'none'; c.style.boxSizing = 'border-box'; c.querySelectorAll('.snapHd').forEach((n) => { n.style.display = 'block'; }); c.querySelectorAll('.snapBtn').forEach((n) => { n.style.display = 'none'; }); if (c.classList.contains('snapOne')) { c.style.padding = '0 16px 14px'; c.style.border = '0'; } if (w) { c.classList.add('wide'); c.style.width = w + 'px'; c.style.maxWidth = 'none'; } c.querySelectorAll('*').forEach((n) => { const cs = d.defaultView.getComputedStyle(n); if (cs.position === 'sticky') n.style.position = 'static'; if (cs.overflow !== 'visible' || cs.maxHeight !== 'none') { n.style.overflow = 'visible'; n.style.maxHeight = 'none'; } }); } }).then((cv) => cv.toBlob((bl) => { const fn = fn0 + '.png', f = new File([bl], fn, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: fn }).then(() => this.setState({ snapMsg: '' })).catch(() => this.setState({ snapMsg: '' })); }
         else { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); this.setState({ snapMsg: 'บันทึกรูปแล้ว', snapId: id }); } }, 'image/png')).catch(bad);
       if (window.html2canvas) go(); else { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'; sc.onload = go; sc.onerror = bad; document.head.appendChild(sc); } };
@@ -2240,7 +2307,27 @@ class Component extends DCLogic {
     const setVal = (k, v) => { const ns = Object.assign({}, tStore); const arr = ALLST.map((s0, i) => ((ns[tm] || [])[i] || [0,0,0,0,0,0,0]).slice()); arr[tWho][k] = Math.max(0, Math.round(+String(v).replace(/,/g, '') || 0)); ns[tm] = arr; this.setState({ tStore: ns, tSaved: '' }); };
     const setValAt = (i, k, v) => { const ns = Object.assign({}, tStore); const arr = ALLST.map((s0, j) => ((ns[tm] || [])[j] || [0,0,0,0,0,0,0]).slice()); arr[i][k] = Math.max(0, Math.round(+String(v).replace(/,/g, '') || 0)); ns[tm] = arr; this.setState({ tStore: ns, tSaved: '' }); };
     const me2 = curT[tWho] || [];
-    const tgt = { months: months.map((m) => ({ label: m, on: tm === m ? 'true' : 'false', bg: tm === m ? '#121212' : '#ffffff', fg: tm === m ? '#ffffff' : '#121212', pick: () => this.setState({ tMonth: m, tSaved: '' }) })),
+    const edList = ALLST.filter((x) => !stHid(x.i) && !noTg(x.i));
+    const spl0 = (this.state && this.state.tSplit && this.state.tSplit[tm]) || null;
+    const defPct = () => { const p = {}; const tot = edList.reduce((t, x) => t + rowTot(curT[x.i] || []), 0); edList.forEach((x) => { p[x.i] = tot ? Math.round(rowTot(curT[x.i] || []) / tot * 1000) / 10 : (edList.length ? Math.round(1000 / edList.length) / 10 : 0); }); return p; };
+    const spl = spl0 || { tot: colSum.slice(), pct: defPct(), msg: '' };
+    const setSpl = (o) => { const ns = Object.assign({}, (this.state && this.state.tSplit) || {}); ns[tm] = Object.assign({ tot: spl.tot.slice(), pct: Object.assign({}, spl.pct), msg: '' }, o); this.setState({ tSplit: ns }); };
+    const pctSum = Math.round(edList.reduce((t, x) => t + (+spl.pct[x.i] || 0), 0) * 10) / 10;
+    const numIn = (v) => Math.max(0, +String(v).replace(/[,%\s]/g, '') || 0);
+    const split = { tot: TCN.map((c, k) => ({ id: 'tgs_' + k, lab: c + (k === 6 ? ' (ซิม)' : ' (บาท)'), val: String(Math.round(+spl.tot[k] || 0)), on: (e) => { const t = spl.tot.slice(); t[k] = Math.round(numIn(e && e.target ? e.target.value : 0)); setSpl({ tot: t }); } })),
+      pctSum: pctSum + '%', pctC: Math.abs(pctSum - 100) < 0.05 ? '#1a7f37' : '#c8100a', pctNote: Math.abs(pctSum - 100) < 0.05 ? 'ครบ 100%' : 'ยังไม่ครบ 100% (ขาดหรือเกิน ' + Math.round((100 - pctSum) * 10) / 10 + '%)',
+      msg: spl.msg || '', hasMsg: !!spl.msg,
+      go: () => { const ns = Object.assign({}, tStore); const arr = ALLST.map((s0, j) => ((ns[tm] || [])[j] || [0,0,0,0,0,0,0]).slice());
+        TCN.forEach((c, k) => { const T = Math.round(+spl.tot[k] || 0); if (!T) return; let left = T, big = null;
+          edList.forEach((x) => { const p = +spl.pct[x.i] || 0, v = Math.round(T * p / 100); arr[x.i][k] = v; left -= v; if (big == null || p > (+spl.pct[big] || 0)) big = x.i; });
+          if (big != null && Math.abs(pctSum - 100) < 0.05) arr[big][k] = Math.max(0, arr[big][k] + left); });
+        ns[tm] = arr; const sp = Object.assign({}, (this.state && this.state.tSplit) || {}); sp[tm] = Object.assign({}, spl, { msg: 'แบ่งเป้าให้ ' + edList.length + ' คนแล้ว ตรวจตัวเลขในตาราง แล้วกดบันทึกเป้า' });
+        this.setState({ tStore: ns, tSaved: '', tSplit: sp }); } };
+    split.even = () => { const n = edList.length; if (!n) return; const ns = Object.assign({}, tStore); const arr = ALLST.map((s0, j) => ((ns[tm] || [])[j] || [0,0,0,0,0,0,0]).slice());
+      TCN.forEach((c, k) => { const T = Math.round(+spl.tot[k] || 0); if (!T) return; const each = Math.floor(T / n); edList.forEach((x, j) => { arr[x.i][k] = each + (j === 0 ? T - each * n : 0); }); });
+      ns[tm] = arr; const p = {}; edList.forEach((x) => { p[x.i] = Math.round(1000 / n) / 10; }); const sp = Object.assign({}, (this.state && this.state.tSplit) || {}); sp[tm] = Object.assign({}, spl, { pct: p, msg: 'เกลี่ยเท่ากัน ' + n + ' คนแล้ว ตรวจหรือแก้ตัวเลขรายคนในตาราง แล้วกดบันทึกเป้า' });
+      this.setState({ tStore: ns, tSaved: '', tSplit: sp }); };
+    const tgt = { split, months: months.map((m) => ({ label: m, on: tm === m ? 'true' : 'false', bg: tm === m ? '#121212' : '#ffffff', fg: tm === m ? '#ffffff' : '#121212', pick: () => this.setState({ tMonth: m, tSaved: '' }) })),
       month: tm, empty: !tStore[tm], canCopy: !tStore[tm],
       copy: () => { const ns = Object.assign({}, tStore); ns[tm] = (tStore[E.curLabY] || CT).map((r) => r.slice()); this.setState({ tStore: ns, tSaved: '' }); },
       who: ALLST.filter((x) => !stHid(x.i) && !noTg(x.i)).map(({ n, i }) => ({ label: n, on: tWho === i ? 'true' : 'false', bg: tWho === i ? '#121212' : '#ffffff', fg: tWho === i ? '#ffffff' : '#121212', pick: () => this.setState({ tWho: i }) })),
@@ -2248,7 +2335,7 @@ class Component extends DCLogic {
       fields: TCN.map((c, k) => ({ id: 'tg_' + k, label: c + (k === 6 ? ' (ซิม)' : ' (บาท)'), val: String(me2[k] || 0), mix: mixP(+me2[k] || 0, colSum[k]), on: (e) => setVal(k, e && e.target ? e.target.value : 0) })),
       myTot: fmt(rowTot(me2)), myMix: mixP(rowTot(me2), storeTot),
       rows: ALLST.filter((x) => !stHid(x.i)).map(({ n, i }) => ({ name: n, sel: i === tWho ? '#eef4f7' : 'transparent', cells: TCN.map((c, k) => ({ v: fmt(+curT[i][k] || 0), m: mixP(+curT[i][k] || 0, colSum[k]) })), tot: fmt(rowTot(curT[i])), tm: mixP(rowTot(curT[i]), storeTot) })),
-      edRows: ALLST.filter((x) => !stHid(x.i) && !noTg(x.i)).map(({ n, i, id }) => ({ name: n, sid: id, sel: i === tWho ? '#eef4f7' : 'transparent', thBg: i === tWho ? '#eef4f7' : '#ffffff', cells: TCN.map((c, k) => ({ id: 'tg_' + i + '_' + k, lab: 'เป้า ' + c + ' ของ ' + n, val: String(+curT[i][k] || 0), m: mixP(+curT[i][k] || 0, colSum[k]), on: (e) => setValAt(i, k, e && e.target ? e.target.value : 0) })), tot: fmt(rowTot(curT[i])), tm: mixP(rowTot(curT[i]), storeTot) })),
+      edRows: ALLST.filter((x) => !stHid(x.i) && !noTg(x.i)).map(({ n, i, id }) => ({ name: n, sid: id, pid: 'tgp_' + i, pct: String(+spl.pct[i] || 0), onPct: (e) => { const p = Object.assign({}, spl.pct); p[i] = Math.min(100, numIn(e && e.target ? e.target.value : 0)); setSpl({ pct: p }); }, sel: i === tWho ? '#eef4f7' : 'transparent', thBg: i === tWho ? '#eef4f7' : '#ffffff', cells: TCN.map((c, k) => ({ id: 'tg_' + i + '_' + k, lab: 'เป้า ' + c + ' ของ ' + n, val: String(+curT[i][k] || 0), m: mixP(+curT[i][k] || 0, colSum[k]), on: (e) => setValAt(i, k, e && e.target ? e.target.value : 0) })), tot: fmt(rowTot(curT[i])), tm: mixP(rowTot(curT[i]), storeTot) })),
       heads: TCN.map((c, k) => ({ c, u: k === 6 ? 'ซิม' : 'บาท' })), sums: colSum.map((v) => ({ v: fmt(v) })), storeTot: fmt(storeTot),
       save: () => { const ym = mKey(tm), rows = ALLST.filter((x) => !stHid(x.i)).map(({ n, i, id }) => { const r = curT[i] || [0,0,0,0,0,0,0]; return { id, name: n, pos: posOf(i), Mac: +r[0] || 0, iPad: +r[1] || 0, iPhone: +r[2] || 0, 'Apple Watch': +r[3] || 0, 'BTB(APPLE)': +r[4] || 0, BTB: +r[5] || 0, SIM: +r[6] || 0, total: rowTot(r) }; }); this.setState({ tSaved: 'กำลังบันทึก...' }); window.CMD.call('saveTargets', [ym, rows], (res) => this.setState({ tSaved: res && res.ok ? 'บันทึกเป้า ' + tm + ' แล้ว · เปิดหน้าใหม่เพื่อให้ทุกหน้าใช้เป้าใหม่' : 'บันทึกไม่ได้: ' + ((res && res.msg) || 'ลองใหม่อีกครั้ง') })); }, saved: tSaved, hasSaved: !!tSaved,
       stOpen: !!(this.state && this.state.stOpen), stTog: () => this.setState({ stOpen: !(this.state && this.state.stOpen) }), stBtn: (this.state && this.state.stOpen) ? 'ซ่อนรายชื่อ' : 'จัดการรายชื่อพนักงาน (' + ALLST.filter((x) => !stHid(x.i)).length + ' คน)',
@@ -3163,8 +3250,8 @@ class Component extends DCLogic {
         note: 'เพิ่มทีละสาขา: 1 สาขามีชื่อผู้จัดการ 1 ชื่อ กับชื่อพนักงาน 1 ชื่อที่พนักงานทุกคนใช้ร่วมกัน แก้แล้วกดบันทึกที่แถวนั้น สาขาใหม่ต้องตั้งรหัสทั้งสองช่อง (อย่างน้อย 6 ตัว) ผู้จัดการเห็นและตั้งค่าได้เฉพาะสาขาของตัวเอง ไม่เห็นโซน พนักงานเห็นภาพรวมร้าน รายพนักงาน KPI CH / PC และตั้งค่า (วางข้อมูล ตารางงาน) แอดมินเห็นทุกสาขาและโซน',
         real: 'ตารางนี้เก็บในแท็บ Users เว็บ ที่ซ่อนไว้ในชีตหลัก รหัสผ่านเก็บแบบเข้ารหัสทางเดียว (salt + hash) ไม่มีใครเปิดดูรหัสได้ และไม่ถูกส่งมาที่หน้าเว็บ ลืมรหัสให้แอดมินพิมพ์รหัสใหม่ทับ · ชื่อและรหัสแอดมินตั้งใน Script Properties ของ Apps Script หน้านี้แก้ไม่ได้ · ชีตของสาขาอื่นต้องแชร์ให้บัญชีที่ deploy ก่อน' }; })();
     ult.vs = (() => { const S0 = this.state || {}, nd = ZN.nd, f0 = (n) => Math.round(n).toLocaleString('en-US');
-      const ids = ZBR.map((b) => b.id), a = ids.indexOf(S0.ultVsA) >= 0 ? S0.ultVsA : (ids[0] || ''), tt = (x) => x.S.reduce((p, r) => p + r.reduce((q, y) => q + y, 0), 0), b = ids.indexOf(S0.ultVsB) >= 0 ? S0.ultVsB : (ZBR.filter((x) => x.id !== a).sort((p, q) => tt(q) - tt(p))[0] || {}).id;
-      const A = ZBR.find((x) => x.id === a) || ZBR[0], B = ZBR.find((x) => x.id === b) || A, cs = ult.cs, COL = [2, 1, 4, 5, 0, 3], col = cs < 0 ? -1 : (cs === 6 ? 6 : COL[cs]);
+      const ids = ZBR.map((b) => b.id), a = ids.indexOf(S0.ultVsA) >= 0 ? S0.ultVsA : (ids[0] || ''), tt = (x) => x.S.reduce((p, r) => p + r.reduce((q, y) => q + y, 0), 0), b = ids.indexOf(S0.ultVsB) >= 0 ? S0.ultVsB : (ZBR.filter((x) => x.id !== a).sort((p, q) => tt(q) - tt(p))[0] || { id: a }).id;
+      const A = ZBR.find((x) => x.id === a) || ZBR[0], B = ZBR.find((x) => x.id === b) || A, b2 = B.id, cs = ult.cs, COL = [2, 1, 4, 5, 0, 3], col = cs < 0 ? -1 : (cs === 6 ? 6 : COL[cs]);
       const dv = (br, d) => col < 0 ? br.S[d].reduce((x, y) => x + y, 0) : br.S[d][col];
       const avgD = (d) => ZBR.reduce((s, br) => s + dv(br, d), 0) / ZBR.length;
       const mx = Math.max(1, ...Array.from({ length: nd }, (_, d) => Math.max(dv(A, d), dv(B, d), avgD(d))));
@@ -3259,7 +3346,20 @@ class Component extends DCLogic {
       goMap: () => this.setState({ tab: 'setup', setSub: 'map' }),
       resetDemo: () => this.setState({ picks: {}, saved: {} }),
       brPick: { opts: Array.from(new Set([E.brId].concat(usr.brs))).map((b) => ({ v: b, l: 'สาขา ' + b, sel: b === myBr ? 'true' : 'false' })), on: (e) => { const b = e && e.target ? e.target.value : E.brId; if (b !== E.brId && window.CMD && window.CMD.switchBranch) window.CMD.switchBranch(b); } },
-      tabs, isStore: cur==='store', isStaff: cur==='staff', isKpi: cur==='kpi', ov, anS, dsum, ovSnap, stDay, isChallenge: cur==='challenge', chCards, chForm, isTarget: cur==='setup' && canStore && ((this.state && this.state.setSub) || setSubDef) === 'target', tgt, brand, gview, isSetup: cur==='setup', setMenu: [['paste','วางข้อมูล']].concat(canStore ? [['target','ตั้งเป้า'],['map','ตารางจับกลุ่ม'],['excl','นับ/ไม่นับยอด']] : []).concat(role === 'admin' ? [['users','ผู้ใช้งาน']] : []).concat(canStore ? [['manual','คู่มือ']] : []).concat([['sched','ตารางงาน']]).map(([k, l]) => { const on = setCur === k; return { l, on: on ? 'true' : 'false', bg: on ? '#121212' : '#ffffff', fg: on ? '#ffffff' : '#121212', pick: () => this.setState({ setSub: k }) }; }), isPaste: cur==='setup' && setCur === 'paste', paste, canEdit: role === 'admin', noEdit: role !== 'admin', isMap: cur==='setup' && canStore && ((this.state && this.state.setSub) || setSubDef) === 'map', isExSet: cur==='setup' && canStore && ((this.state && this.state.setSub) || setSubDef) === 'excl', isCount: cur==='count', isZone: zScope, is272: !zScope, showScope: true, scopes: [['272', 'สาขา ' + myBr]].concat(role === 'admin' ? [['zone', 'โซน']] : []).map(([k, l]) => { const on = (k === 'zone') === zScope; return { l, on: on ? 'true' : 'false', bg: on ? '#ffffff' : 'transparent', fg: on ? '#121212' : '#ffffff', pick: () => { this.setState({ scope: k }); try { window.scrollTo(0, 0); } catch (e) {} } }; }), hdrSub: 'Command · ' + (zScope ? 'โซน · ' + ZBR.length + ' สาขา · ข้อมูลไฟล์ตัวอย่าง ถึง ' + ZN.nd + ' ธ.ค.' : (E.brName || 'สาขา ' + E.brId) + ' · สาขา ' + E.brId + ' · ข้อมูลถึง ' + E.G.asOf + ' ' + E.G.y), hdrTitle: zScope ? 'ไล่ยอดโซน' + E.monFull.split(' ')[0] + ': ' + zone.hdr : 'ไล่ยอด' + E.monFull.split(' ')[0] + ': ทำได้ ' + cnt.ach + ' ของเป้า คาดจบเดือนที่ ' + cnt.fc, zone, zact, usr, isManual: cur==='setup' && canStore && ((this.state && this.state.setSub) || setSubDef) === 'manual', isUsers: cur==='setup' && role === 'admin' && ((this.state && this.state.setSub) || setSubDef) === 'users', zoneOnStr: showZone ? 'true' : 'false', zoneBtn: showZone ? 'ซ่อนแท็บโซน' : 'เปิดแท็บโซน (ตอนนี้ซ่อนอยู่)', toggleZone: () => this.setState({ showZone: !showZone, tab: showZone ? 'store' : 'zone' }), eod: (() => { const S0e = this.state || {}; let cfg = S0e.eodCfg; if (!cfg) { cfg = { uf: 7, cv: 7, ti: 10, pvlD: 10350, pvlT: 207000 }; try { const sv = JSON.parse(SS.get('eod272') || 'null'); if (sv && typeof sv === 'object') cfg = Object.assign(cfg, sv); } catch (e) {} }
+      tabs, isStore: cur==='store', isStaff: cur==='staff', isKpi: cur==='kpi', ov, anS, dsum, ovSnap, stDay, isChallenge: cur==='challenge', chCards, chForm, isTarget: cur==='setup' && canStore && ((this.state && this.state.setSub) || setSubDef) === 'target', tgt, brand, gview, isSetup: cur==='setup', setMenu: [['paste','วางข้อมูล']].concat(canStore ? [['target','ตั้งเป้า'],['map','ตารางจับกลุ่ม'],['excl','นับ/ไม่นับยอด']] : []).concat(role === 'admin' ? [['users','ผู้ใช้งาน'],['usage','การใช้งาน']] : []).concat(canStore ? [['manual','คู่มือ']] : []).concat([['sched','ตารางงาน']]).map(([k, l]) => { const on = setCur === k; return { l, on: on ? 'true' : 'false', bg: on ? '#121212' : '#ffffff', fg: on ? '#ffffff' : '#121212', pick: () => this.setState({ setSub: k }) }; }), isPaste: cur==='setup' && setCur === 'paste', paste, canEdit: role === 'admin', noEdit: role !== 'admin', isMap: cur==='setup' && canStore && ((this.state && this.state.setSub) || setSubDef) === 'map', isExSet: cur==='setup' && canStore && ((this.state && this.state.setSub) || setSubDef) === 'excl', isCount: cur==='count', isZone: zScope, is272: !zScope, showScope: true, scopes: [['272', 'สาขา ' + myBr]].concat(role === 'admin' ? [['zone', 'โซน']] : []).map(([k, l]) => { const on = (k === 'zone') === zScope; return { l, on: on ? 'true' : 'false', bg: on ? '#ffffff' : 'transparent', fg: on ? '#121212' : '#ffffff', pick: () => { this.setState({ scope: k }); try { window.scrollTo(0, 0); } catch (e) {} } }; }), hdrSub: 'Command · ' + (zScope ? 'โซน · ' + ZBR.length + ' สาขา · ข้อมูลไฟล์ตัวอย่าง ถึง ' + ZN.nd + ' ธ.ค.' : (E.brName || 'สาขา ' + E.brId) + ' · สาขา ' + E.brId + ' · ข้อมูลถึง ' + E.G.asOf + ' ' + E.G.y), hdrTitle: zScope ? 'ไล่ยอดโซน' + E.monFull.split(' ')[0] + ': ' + zone.hdr : 'ไล่ยอด' + E.monFull.split(' ')[0] + (cnt.noTg ? ': ยังไม่ได้ใส่เป้าเดือนนี้ ใส่ได้ที่ ตั้งค่า > ตั้งเป้า' : ': ทำได้ ' + cnt.ach + ' ของเป้า คาดจบเดือนที่ ' + cnt.fc), zone, zact, usr, isManual: cur==='setup' && canStore && ((this.state && this.state.setSub) || setSubDef) === 'manual', isUsers: cur==='setup' && role === 'admin' && ((this.state && this.state.setSub) || setSubDef) === 'users',
+      isUsage: cur==='setup' && role === 'admin' && ((this.state && this.state.setSub) || setSubDef) === 'usage',
+      usage: (() => { const S0 = this.state || {}, on = cur==='setup' && role === 'admin' && (S0.setSub || setSubDef) === 'usage', days = S0.usgDays || 7;
+        const load = (d) => { this.setState({ usgDays: d, usgBusy: true, usgErr: '' }); window.CMD.call('getUsage', [d], (r) => this.setState({ usgBusy: false, usgRows: r && r.ok ? (r.rows || []) : [], usgErr: r && r.ok ? '' : ((r && r.msg) || 'อ่านไม่ได้'), usgAt: Date.now() })); };
+        if (on && !S0.usgRows && !S0.usgBusy && !S0.usgErr) setTimeout(() => load(days), 0);
+        const rows = S0.usgRows || [], f = (n) => Number(n || 0).toLocaleString('en-US'), hm = (m) => m >= 60 ? Math.floor(m / 60) + ' ชม. ' + (m % 60) + ' นาที' : m + ' นาที';
+        const lv = { admin: 'แอดมิน', manager: 'ผู้จัดการ', staff: 'พนักงาน' };
+        const by = {}; rows.forEach((r) => { const k = r[1] + '|' + r[3]; const o = by[k] || (by[k] = { u: r[1], b: r[3], lv: lv[r[2]] || r[2], m: 0, d: 0, n: 0, last: '' }); o.m += r[6]; o.d++; o.n += r[7]; if (r[0] + ' ' + r[5] > o.last) o.last = r[0] + ' ' + r[5]; });
+        const sum = Object.values(by).sort((a, b) => b.m - a.m).map((o) => ({ u: o.u, b: o.b, lv: o.lv, m: hm(o.m), d: f(o.d) + ' วัน', n: f(o.n), last: o.last }));
+        const tot = rows.reduce((a, r) => a + r[6], 0);
+        return { days: [[7, '7 วัน'], [30, '30 วัน'], [90, '90 วัน']].map(([d, l]) => ({ l, on: d === days ? 'true' : 'false', bg: d === days ? '#121212' : '#ffffff', fg: d === days ? '#ffffff' : '#121212', pick: () => load(d) })),
+          busy: !!S0.usgBusy, err: S0.usgErr || '', hasErr: !!S0.usgErr, has: rows.length > 0, none: !S0.usgBusy && !S0.usgErr && !!S0.usgRows && !rows.length,
+          sum, det: rows.slice(0, 300).map((r) => ({ d: r[0], u: r[1], b: r[3], lv: lv[r[2]] || r[2], t: r[4] + '–' + r[5], m: hm(r[6]), n: f(r[7]) })),
+          head: rows.length ? 'รวม ' + hm(tot) + ' · ' + Object.keys(by).length + ' ผู้ใช้' : '', reload: () => load(days) }; })(), zoneOnStr: showZone ? 'true' : 'false', zoneBtn: showZone ? 'ซ่อนแท็บโซน' : 'เปิดแท็บโซน (ตอนนี้ซ่อนอยู่)', toggleZone: () => this.setState({ showZone: !showZone, tab: showZone ? 'store' : 'zone' }), eod: (() => { const S0e = this.state || {}; let cfg = S0e.eodCfg; if (!cfg) { cfg = { uf: 7, cv: 7, ti: 10, pvlD: 10350, pvlT: 207000 }; try { const sv = JSON.parse(SS.get('eod272') || 'null'); if (sv && typeof sv === 'object') cfg = Object.assign(cfg, sv); } catch (e) {} }
         const setCfg = (k, v) => { const n = Object.assign({}, cfg, { [k]: +String(v).replace(/[^0-9.]/g, '') || 0 }); try { SS.set('eod272', JSON.stringify(n)); } catch (e) {} this.setState({ eodCfg: n }); };
         const A = (t) => t.split(',').map(Number), sum = (a) => a.reduce((x, y) => x + y, 0);
         const KQ0 = E.kdQ(-1), IPH = KQ0.iphone, UF = KQ0.appin || Array(ND).fill(0), CV = KQ0.cover;
@@ -3350,9 +3450,47 @@ window.Component = Component;
     },
     logout() { const t = auth && auth.token; logoutLocal(''); if (t) run('logout', [t]).catch(() => {}); },
     switchBranch(b) { branch = String(b); load(); },
+    viewAs(ym) { viewYm = ym || ''; buildE(); if (window.DCRuntime) DCRuntime.rerender(); try { window.scrollTo(0, 0); } catch (e) {} },
     onError(e) { toast('มีบางส่วนแสดงไม่ได้: ' + (e && e.message ? e.message : e)); }
   };
-  function logoutLocal(t) { auth = null; try { sessionStorage.removeItem('cmdAuth'); } catch (e) {} if (window.DCRuntime) DCRuntime.unmount(); show('login'); msg(t, !!t); }
+  function logoutLocal(t) { if (pingT) { clearInterval(pingT); pingT = null; } auth = null; try { sessionStorage.removeItem('cmdAuth'); } catch (e) {} if (window.DCRuntime) DCRuntime.unmount(); show('login'); msg(t, !!t); }
+
+
+  // ---------- ดูย้อนหลัง: เลือกปีกับเดือน แล้วคำนวณทุกหน้าใหม่เหมือนเป็นเดือนนั้น ----------
+  let viewYm = '';
+  const MTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  function dataMonths(P) {
+    const has = {};
+    ['LY', 'LM', 'DATA'].forEach((k) => { const R = P.T && P.T[k] && P.T[k].R; if (!R) return; const re = /(?:^|;)(\d{2})(\d{2})\d{2},/g; let m; while ((m = re.exec(R))) has[(2000 + +m[1]) + '-' + m[2]] = 'd'; });
+    (P.sumOld || []).forEach((r) => { if (!has[r[0]]) has[r[0]] = 's'; });
+    return has;
+  }
+  function buildE() {
+    const P = window.__P, real = String(P.today || '').slice(0, 7);
+    let today = P.today;
+    let T = P.T;
+    if (viewYm && viewYm !== real) { // ตัดยอดที่อยู่หลังเดือนที่เลือกออก ให้ทุกหน้าคิดเหมือนวันสิ้นเดือนนั้น
+      const y = +viewYm.slice(0, 4), m = +viewYm.slice(5, 7), cut = (y - 2000) * 10000 + m * 100 + 31;
+      today = viewYm + '-' + String(new Date(y, m, 0).getDate()).padStart(2, '0');
+      T = {}; Object.keys(P.T || {}).forEach((k) => { const t = P.T[k]; const L = t && t.R ? t.R.split(';').filter((l) => l && +l.slice(0, 6) <= cut) : []; T[k] = Object.assign({}, t, { R: L.join(';'), n: L.length }); });
+    }
+    window.E = CommandEngine.build(Object.assign({}, P, { today, T }));
+    const has = window.__HAS || (window.__HAS = dataMonths(P));
+    const cur = viewYm || real, cy = +cur.slice(0, 4), cm = +cur.slice(5, 7), ry = +real.slice(0, 4), rm = +real.slice(5, 7);
+    const yrs = Array.from(new Set(Object.keys(has).map((k) => +k.slice(0, 4)).concat([ry]))).filter((y) => y <= ry).sort((a, b) => b - a);
+    const mOk = (y, m) => (y === ry && m === rm) || (has[y + '-' + String(m).padStart(2, '0')] && (y < ry || m <= rm));
+    const isSum = has[cur] === 's';
+    const sumRows = isSum ? (() => { const L = (P.sumOld || []).filter((r) => r[0] === cur).sort((a, b) => b[2] - a[2]); const tb = L.reduce((a, r) => a + r[2], 0), tu = L.reduce((a, r) => a + r[3], 0);
+      return { rows: L.map((r) => ({ c: r[1], b: Math.round(r[2]).toLocaleString('en-US'), u: Math.round(r[3]).toLocaleString('en-US') })), tb: Math.round(tb).toLocaleString('en-US'), tu: Math.round(tu).toLocaleString('en-US') }; })() : null;
+    E.G.vw = {
+      years: yrs.map((y) => ({ v: String(y), l: 'ปี ' + y, sel: y === cy ? 'true' : 'false' })),
+      months: Array.from({ length: 12 }, (_, i) => i + 1).filter((m) => mOk(cy, m)).map((m) => ({ v: String(m), l: MTH[m - 1], sel: m === cm ? 'true' : 'false' })),
+      past: !!viewYm && viewYm !== real, lab: MTH[cm - 1] + ' ' + cy, isSum: !!isSum, sum: sumRows || { rows: [], tb: '0', tu: '0' },
+      pickY: (e) => { const y = +e.target.value; let m = y === ry ? rm : 12; while (m > 1 && !mOk(y, m)) m--; CMD.viewAs(y === ry && m === rm ? '' : y + '-' + String(m).padStart(2, '0')); },
+      pickM: (e) => { const m = +e.target.value; CMD.viewAs(cy === ry && m === rm ? '' : cy + '-' + String(m).padStart(2, '0')); },
+      now: () => CMD.viewAs('')
+    };
+  }
 
   // ---------- โหลดข้อมูลแล้วคำนวณ ----------
   let loading = false;
@@ -3366,16 +3504,96 @@ window.Component = Component;
       if (!P || P.relogin) { logoutLocal('หมดเวลาเข้าระบบ เข้าใหม่อีกครั้ง'); return; }
       if (!P.ok) { show('login'); msg(P.msg || 'อ่านข้อมูลไม่ได้', true); return; }
       branch = P.br;
-      window.__P = P;
+      window.__P = P; window.__HAS = null;
       window.__AUTH = { role: auth.role, branch: auth.branch };
       window.SS = makeSS(P);
-      window.E = CommandEngine.build(P);
+      viewYm = ''; buildE();
       const tpl = document.getElementById('dc-tpl').textContent;
       show('app');
       if (window.__dc) { DCRuntime.rerender(); } else DCRuntime.mount($('app'), tpl, window.Component);
       if (quiet) toast('อัปเดตยอดแล้ว');
+      startPing(); botSnap();
       console.log('Command loaded in', Date.now() - t0, 'ms');
     }).catch((e) => { loading = false; show('login'); msg('อ่านข้อมูลไม่ได้: ' + (e.message || e), true); });
+  }
+
+  // ---------- ส่งหน้าเว็บทุกแท็บให้บอต NIWAT (บอตเปิดได้ทุกแท็บ ทุกการ์ด โดยไม่ต้องแก้บอต) ----------
+  // วาดทุกแท็บและเมนูย่อยแบบไม่แสดงผล อ่านหัวข้อกับตารางในแต่ละส่วน แล้วเก็บไว้ที่ Apps Script
+  // ข้ามหน้าตั้งค่าที่เป็นฟอร์ม (ผู้ใช้งาน การใช้งาน วางข้อมูล คู่มือ) และไม่ทำตอนดูเดือนย้อนหลัง
+  const SNAP_SKIP = /^(users|usage|paste|manual|stock|excl|map)$/;
+  const BLOCK = { div: 1, p: 1, li: 1, ul: 1, ol: 1, section: 1, article: 1, table: 1, h1: 1, h2: 1, h3: 1, h4: 1, details: 1, summary: 1, form: 1, fieldset: 1 };
+  const NOTXT = { button: 1, script: 1, style: 1, svg: 1, select: 1, option: 1, textarea: 1, label: 0 };
+  function vtxt(v, inCell) { if (typeof v === 'string') return v; if (NOTXT[v.tag] && !(inCell && v.tag === 'button')) return ''; if (v.tag === 'input') { const t = String(v.attrs.type || '').toLowerCase(); return /^(checkbox|radio|file|hidden|button|submit)$/.test(t) ? '' : String(v.attrs.value == null ? '' : v.attrs.value); }
+    if (v.attrs && (v.attrs.hidden === true || /display:\s*none/.test(String(v.attrs.style || '')))) return ''; return v.kids.map((k) => vtxt(k, inCell)).join(' '); }
+  const clean = (t) => String(t || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+  const hasBlock = (v) => typeof v !== 'string' && v.kids.some((k) => typeof k !== 'string' && (BLOCK[k.tag] || hasBlock(k)));
+  function cardsOf(tree, label) {
+    const cards = []; let cur = null;
+    const add = (ln) => { if (/^เข้าสู่ระบบเป็น/.test(ln[0])) return; if (!cur) { cur = { t: label, L: [] }; cards.push(cur); } if (cur.L.length < 28) cur.L.push(ln); };
+    const walk = (v) => {
+      if (typeof v === 'string') { const t = clean(v); if (t) add([t]); return; }
+      if (NOTXT[v.tag] || (v.attrs && (v.attrs.hidden === true || /display:\s*none/.test(String(v.attrs.style || ''))))) return;
+      if (/^h[1-4]$/.test(v.tag)) { const t = clean(vtxt(v)); if (t) { cur = { t, L: [] }; cards.push(cur); } return; }
+      if (v.tag === 'table') { const rows = []; const tr = (x) => { if (typeof x === 'string') return; if (x.tag === 'tr') rows.push(x.kids.filter((c) => typeof c !== 'string' && /^t[hd]$/.test(c.tag)).map((c) => clean(vtxt(c, true)))); else x.kids.forEach(tr); }; tr(v);
+        rows.filter((r) => r.some(Boolean)).slice(0, 26).forEach((r) => add(r.length > 1 ? [r[0], r.slice(1).filter(Boolean).join(' · ')] : [r[0]])); return; }
+      if (!hasBlock(v)) { const t = clean(vtxt(v)); if (t) add([t]); return; }
+      v.kids.forEach(walk);
+    };
+    const findMain = (arr) => { for (const v of arr) { if (typeof v === 'string') continue; if (v.tag === 'main') return v; const m = findMain(v.kids); if (m) return m; } return null; };
+    const main = findMain(tree); if (main) main.kids.forEach(walk);
+    return cards.filter((c) => c.L.length);
+  }
+  let snapT = null;
+  function botSnap() {
+    clearTimeout(snapT);
+    snapT = setTimeout(() => {
+      try {
+        if (!auth || !auth.token || viewYm || !window.DCRuntime || !DCRuntime.peek) return;
+        const base = DCRuntime.peek({}); if (!base) return;
+        const views = [], seen = {};
+        const sc = window.scrollTo; window.scrollTo = () => {};
+        try {
+        (base.vals.tabs || []).forEach((t) => {
+          const got = []; // จับ state ที่ปุ่มแท็บตั้ง
+          const inst = window.__dc, ss = inst.setState; inst.setState = (o) => { if (o) got.push(o); };
+          try { t.pick(); } catch (e) {} finally { inst.setState = ss; }
+          const st = Object.assign({}, ...got); if (!st.tab || st.tab === 'zone') return;
+          const pv = DCRuntime.peek(st); if (!pv) return;
+          // เมนูย่อยของแท็บนี้: ปุ่มที่กดแล้วอยู่แท็บเดิม และหน้าเปลี่ยนจริง
+          const baseCards = cardsOf(pv.tree, t.label), baseJs = JSON.stringify(baseCards), subs = [];
+          Object.keys(pv.vals).filter((k) => /Menu$/.test(k) && Array.isArray(pv.vals[k])).forEach((k) => {
+            const its = [];
+            pv.vals[k].forEach((it) => {
+              if (!it || typeof it.pick !== 'function') return; const g2 = []; inst.setState = (o) => { if (o) g2.push(o); };
+              try { it.pick(); } catch (e) {} finally { inst.setState = ss; }
+              const ch = Object.assign({}, ...g2); if (!Object.keys(ch).length || (ch.tab && ch.tab !== st.tab)) return;
+              const s2 = Object.assign({}, st, ch), sk = Object.keys(ch).filter((x) => /Sub$/.test(x)).map((x) => ch[x]).join('/');
+              if (SNAP_SKIP.test(sk.split('/').pop() || '')) return;
+              const v = DCRuntime.peek(s2); if (!v) return; const l = clean(it.l || it.label || ''), cards = cardsOf(v.tree, l);
+              its.push({ l, cards, js: JSON.stringify(cardsOf(v.tree, '')) });
+            });
+            if (new Set(its.map((x) => x.js)).size > 1) its.forEach((x) => subs.push(x)); // ปุ่มในเมนูให้หน้าต่างกันจริง = เมนูย่อยของแท็บนี้
+          });
+          const list = subs.length ? subs : [{ l: '', cards: baseCards }];
+          list.forEach((x) => { const key = t.label + '|' + x.l; if (seen[key]) return; seen[key] = 1;
+            const cards = x.cards.filter((c, i) => !(i === 0 && c.t === (x.l || t.label) && x.cards.length > 1 && x.cards[1].t === c.t)); // หัวซ้ำ
+            if (cards.length) views.push({ tab: clean(t.label), sub: x.l, cards: cards.slice(0, 20) }); });
+        });
+        } finally { window.scrollTo = sc; }
+        if (!views.length) return;
+        const snap = { asOf: E.asOf, views }, js = JSON.stringify(snap);
+        let h = 0; for (let i = 0; i < js.length; i++) h = (h * 31 + js.charCodeAt(i)) | 0;
+        const hk = 'cmd_snap_' + branch; try { if (localStorage.getItem(hk) === String(h)) return; } catch (e) {}
+        run('saveBotSnap', [auth.token, js, branch]).then((r) => { if (r && r.ok) { try { localStorage.setItem(hk, String(h)); } catch (e) {} } }).catch(() => {});
+      } catch (e) { console.warn('botSnap', e); }
+    }, 4000);
+  }
+
+  // ---------- นับเวลาใช้งาน: ส่ง ping ทุก 1 นาทีขณะเปิดหน้าเว็บอยู่ ----------
+  let pingT = null;
+  function startPing() {
+    const go = () => { if (auth && auth.token && document.visibilityState !== 'hidden') run('ping', [auth.token]).catch(() => {}); };
+    if (!pingT) { go(); pingT = setInterval(go, 60000); }
   }
 
   // ---------- ล็อกอิน ----------
