@@ -1220,10 +1220,10 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 <h3 style="font-size:18px;margin:0 0 4px">ดูตามกลุ่ม: กลุ่มนี้มีสินค้าอะไรบ้าง</h3>
 <p style="font-size:13px;color:#4a555c;margin:0 0 8px">จากแท็บ "Group cate เว็บ" (เปลี่ยนชื่อจาก Group cate ใหม่ · 3 คอลัมน์: Category · Sub Category · Group) · แสดงเฉพาะรุ่นที่ขายในเดือนนี้ ({{G.rng}}) · Sub Category คือรุ่น</p>
 <div role="group" aria-label="เลือกกลุ่ม" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px"><sc-for list="{{gview.chips}}" as="c" hint-placeholder-count="8"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 12px;border-radius:20px;cursor:pointer;border:1px solid #9aa7ae;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for></div>
-<p style="margin:0 0 6px;font-size:15px"><b>{{gview.title}}</b> · {{gview.tot}}</p>
+<p style="margin:0 0 6px;font-size:15px"><b>{{gview.title}}</b> · {{gview.tot}}</p><p role="status" style="margin:0 0 6px;font-size:14px;font-weight:600;color:#2e6f8e">{{gview.msg}}</p><p style="margin:0 0 6px;font-size:13px;color:#4a555c">กดเลือกกลุ่มในช่อง เปลี่ยนกลุ่ม แล้วกดบันทึก ถ้ากดผิดเลือกใหม่ได้ตลอด · เลือก ยังไม่จัดกลุ่ม = ยกเลิก</p>
 <sc-if value="{{gview.isNone}}" hint-placeholder-val="{{false}}"><p style="margin:0 0 8px;font-size:14px;color:#c8100a;font-weight:600">พวกนี้ยังไม่อยู่ในกลุ่มไหน เว็บจะถามให้เลือกกลุ่มเอง (ดูด้านล่าง) ไม่จัดให้อัตโนมัติ</p></sc-if>
-<div style="overflow-x:auto;max-height:440px;overflow-y:auto"><table class="t" style="width:100%"><thead><tr><th scope="col" style="text-align:left">Category</th><th scope="col" style="text-align:left">Sub Category (รุ่น)</th><th scope="col">ชิ้น</th><th scope="col">ยอด (D)</th></tr></thead><tbody>
-<sc-for list="{{gview.rows}}" as="r" hint-placeholder-count="10"><tr><td style="text-align:left">{{r.cat}}</td><th scope="row" style="text-align:left">{{r.sub}}</th><td class="n">{{r.u}}</td><td class="n">{{r.amt}}</td></tr></sc-for>
+<div style="overflow-x:auto;max-height:440px;overflow-y:auto"><table class="t" style="width:100%"><thead><tr><th scope="col" style="text-align:left">Category</th><th scope="col" style="text-align:left">Sub Category (รุ่น)</th><th scope="col">ชิ้น</th><th scope="col">ยอด (D)</th><th scope="col" style="text-align:left">เปลี่ยนกลุ่ม</th></tr></thead><tbody>
+<sc-for list="{{gview.rows}}" as="r" hint-placeholder-count="10"><tr><td style="text-align:left">{{r.cat}}</td><th scope="row" style="text-align:left">{{r.sub}}</th><td class="n">{{r.u}}</td><td class="n">{{r.amt}}</td><td style="text-align:left;white-space:nowrap"><sc-if value="{{r.can}}" hint-placeholder-val="{{true}}"><select aria-label="เปลี่ยนกลุ่มของ {{r.sub}}" value="{{r.pk}}" onChange="{{r.onPick}}" style="font:inherit;font-size:14px;min-height:40px;padding:4px 6px;border:1px solid #9aa7ae;border-radius:8px;background:#fff;color:#121212"><sc-for list="{{r.opts}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><sc-if value="{{r.changed}}" hint-placeholder-val="{{false}}"> <button type="button" onClick="{{r.onSave}}" style="font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:4px 12px;margin-left:6px;border:0;border-radius:8px;background:#121212;color:#fff;cursor:pointer">บันทึก</button></sc-if></sc-if></td></tr></sc-for>
 </tbody></table></div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:12px;background:#f4f7f8;border-radius:12px">
 <label for="ngname" style="font-size:14px;font-weight:600">สร้างกลุ่มใหม่</label>
@@ -1231,12 +1231,12 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 <button type="button" onClick="{{newGroup.add}}" style="font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;cursor:pointer;border:0;background:#121212;color:#ffffff">สร้างกลุ่ม</button>
 <sc-if value="{{newGroup.has}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;color:#2e6f8e">กลุ่มที่สร้างเอง: {{newGroup.list}} · เลือกได้ในช่องกลุ่มด้านล่างแล้ว</span></sc-if>
 </div>
-<h3 style="font-size:18px;margin:24px 0 4px">ยังไม่จัดกลุ่ม: เลือกกลุ่มให้ครั้งเดียว</h3>
+<h3 style="font-size:18px;margin:24px 0 4px">ยังไม่จัดกลุ่ม: เลือกกลุ่มให้ครั้งเดียว</h3><p role="status" style="margin:0 0 6px;font-size:14px;font-weight:600;color:#2e6f8e">{{gview.msg}}</p>
 <p style="font-size:13px;color:#4a555c;margin:0 0 8px">เว็บเดากลุ่มให้จาก Category หลักไว้ก่อน ถ้าถูกกดบันทึกได้เลย · กดบันทึกแล้วจะเขียนลงแท็บ Group cate เว็บ ในชีต สินค้าตัวนี้จะเข้ากลุ่มเองตั้งแต่ครั้งหน้า</p>
 <sc-for list="{{pending}}" as="it" hint-placeholder-count="3">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0;border-bottom:1px solid #d6dfe4">
-<div style="flex:1 1 240px"><div style="font-weight:600">{{it.name}}</div><div class="bl">{{it.cat}} · {{it.sub}} · {{it.qty}} · {{it.amt}} บาท</div></div>
-<sc-if value="{{it.saved}}" hint-placeholder-val="{{false}}"><p style="margin:0;color:#2e6f8e;font-weight:600">บันทึกแล้ว: {{it.val}} · ครั้งหน้าเข้ากลุ่มเอง</p></sc-if>
+<div style="flex:1 1 240px"><div style="font-weight:600">{{it.name}}</div><div class="bl">{{it.cat}} · {{it.sub}} · {{it.qty}} · {{it.amt}} บาท</div><sc-if value="{{it.hasBrand}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:#2e6f8e;margin-top:2px">{{it.brandTxt}}</div></sc-if></div>
+<sc-if value="{{it.saved}}" hint-placeholder-val="{{false}}"><p style="margin:0;color:#2e6f8e;font-weight:600">บันทึกแล้ว: {{it.val}}</p><button type="button" onClick="{{it.onEdit}}" style="font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1px solid #9aa7ae;border-radius:10px;background:#fff;color:#121212;cursor:pointer">เปลี่ยนกลุ่ม</button></sc-if>
 <sc-if value="{{it.open}}" hint-placeholder-val="{{true}}">
 <label style="display:flex;align-items:center;gap:6px;font-size:14px">กลุ่ม
 <select value="{{it.val}}" onChange="{{it.onPick}}" style="font:inherit;font-size:16px;min-height:44px;padding:6px 8px;border:1px solid #9aa7ae;border-radius:8px;background:#fff;color:#121212">
@@ -1479,8 +1479,8 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
     E.PRlm = E.PR.map((x) => Math.round(prLM[x[1]] || 0));
     E.offInit = {}; E.rngInit = {}; E.PR.forEach((x, i) => { const r = EXL.find((y) => String(y[0] || '').trim() === x[1]); if (r && /ไม่|off|false/i.test(String(r[1] || ''))) { E.offInit[i] = true; E.rngInit[i] = { s: r[2] ? String(r[2]).slice(0, 10) : '', e: r[3] ? String(r[3]).slice(0, 10) : '' }; } });
     // กลุ่มที่ยังไม่จัด (หน้าวางข้อมูล)
-    const ngA = {}; rowsOf(CUR).forEach((i) => { const x = VI[R.v[i]]; if (x.G !== 'NG') return; const k = x.cat + '|' + x.sub; const o = ngA[k] || (ngA[k] = { id: 'n' + Object.keys(ngA).length, name: x.name, cat: x.cat, sub: x.sub, q: 0, amt: 0, guess: x.g === 'Other' ? 'Other' : x.g }); o.q += R.u[i]; o.amt += R.s[i]; });
-    E.pendingItems = Object.values(ngA).map((o) => Object.assign(o, { qty: fmt(o.q) + ' ชิ้น', amt: Math.round(o.amt) }));
+    const ngA = {}; rowsOf(CUR).forEach((i) => { const x = VI[R.v[i]]; if (x.G !== 'NG') return; const k = x.cat + '|' + x.sub; const o = ngA[k] || (ngA[k] = { id: 'n' + Object.keys(ngA).length, name: x.name, cat: x.cat, sub: x.sub, brand: '', b0: String(x.brand || '').trim().toUpperCase(), bq: {}, q: 0, amt: 0, guess: x.g === 'Other' ? 'Other' : x.g }); o.q += R.u[i]; { const bn = String(x.brand || '').trim().toUpperCase(); if (bn) o.bq[bn] = (o.bq[bn] || 0) + R.u[i]; }  o.amt += R.s[i]; });
+    E.pendingItems = Object.values(ngA).map((o) => Object.assign(o, { brands: Object.keys(o.bq), brand: o.b0 || Object.keys(o.bq).sort((a, b) => o.bq[b] - o.bq[a])[0] || '', qty: fmt(o.q) + ' ชิ้น', amt: Math.round(o.amt) }));
 
     // GMD: [Category, Sub, กลุ่ม, ชิ้นเดือนนี้, บาทเดือนนี้] ทุกรายการในแท็บ Group cate + ที่ขายเดือนนี้
     const gmd = {}; Object.keys(GM).forEach((k) => { const [c, sb] = k.split('|'); gmd[k] = [c, sb, GM[k] === 'Other' && !(P.groupMap || []).some((r) => String(r[0]).trim() === c && String(r[1]).trim() === sb && String(r[2] || '').trim()) ? '' : GM[k], 0, 0]; });
@@ -2114,14 +2114,28 @@ class Component extends DCLogic {
     const st = this.state || {};
     const picks = st.picks || {};
     const saved = st.saved || {};
+    const gKey = (c, s) => String(c) + '|' + String(s);
+    const grpSave = (cat, sub, g, after) => { this.setState({ grpMsg: 'กำลังบันทึก ' + sub + '...' });
+      window.CMD.call('saveGroupRow', [cat, sub, g], (res) => { if (res && res.ok) { this.setState({ grpMsg: g ? 'บันทึกแล้ว: ' + sub + ' อยู่กลุ่ม ' + g : 'ยกเลิกแล้ว: ' + sub + ' กลับไปอยู่ ยังไม่จัดกลุ่ม', rowPick: {} }); if (after) after(); }
+        else this.setState({ grpMsg: 'บันทึกไม่ได้: ' + ((res && (res.msg || res.err)) || 'ลองใหม่อีกครั้ง') }); }); };
+    // แบรนด์เดียวกัน (ไม่ใช่สินค้า Apple) กดรุ่นเดียว รุ่นอื่นของแบรนด์นั้นที่ยังไม่จัดกลุ่มเข้ากลุ่มเดียวกันด้วย
+    const isApple = (x) => /APPLE/i.test(x.brand || '') || /^Apple/i.test(x.cat || '') || ['iPhone', 'iPad', 'Mac', 'Apple Watch'].indexOf(x.cat) >= 0;
+    const sameBrand = (x) => (!x.brand || isApple(x)) ? [] : items.filter((y) => y !== x && (y.brands || []).indexOf(x.brand.toUpperCase()) >= 0 && !isApple(y) && saved[gKey(y.cat, y.sub)] == null);
+    const grpSaveMany = (list, brand, g) => { this.setState({ grpMsg: 'กำลังบันทึก ' + list.length + ' รุ่นของแบรนด์ ' + brand + '...' });
+      window.CMD.call('saveGroupRows', [list], (res) => { if (res && res.ok) this.setState({ grpMsg: 'บันทึกแล้ว: แบรนด์ ' + brand + ' ' + list.length + ' รุ่น อยู่กลุ่ม ' + g + ' · ถ้าบางรุ่นผิด เปลี่ยนได้ในตารางด้านบน', rowPick: {} });
+        else this.setState({ grpMsg: 'บันทึกไม่ได้: ' + ((res && (res.msg || res.err)) || 'ลองใหม่อีกครั้ง') }); }); };
     const pending = items.map((x) => {
-      const val = picks[x.id] || x.guess;
-      const isSaved = !!saved[x.id];
-      return { name:x.name, cat:x.cat, sub:x.sub, qty:x.qty, amt:x.amt.toLocaleString('en-US'), val, saved:isSaved, open:!isSaved,
-        onPick: (e) => this.setState({ picks: Object.assign({}, picks, { [x.id]: e.target.value }) }),
-        onSave: () => { window.CMD.call('saveGroupRow', [x.cat, x.sub, val], () => {}); this.setState({ saved: Object.assign({}, saved, { [x.id]: true }) }); } };
+      const k = gKey(x.cat, x.sub), val = picks[k] || x.guess;
+      const isSaved = saved[k] != null;
+      return { name:x.name, cat:x.cat, sub:x.sub, qty:x.qty, amt:x.amt.toLocaleString('en-US'), val: isSaved ? saved[k] : val, saved:isSaved, open:!isSaved,
+        onPick: (e) => this.setState({ picks: Object.assign({}, picks, { [k]: e.target.value }) }),
+        onEdit: () => { const s2 = Object.assign({}, saved); delete s2[k]; this.setState({ saved: s2 }); },
+        brandTxt: sameBrand(x).length ? 'แบรนด์ ' + x.brand + ': กดบันทึกครั้งเดียว อีก ' + sameBrand(x).length + ' รุ่นของแบรนด์นี้เข้ากลุ่มเดียวกันด้วย (' + sameBrand(x).map((y) => y.sub).slice(0, 4).join(', ') + (sameBrand(x).length > 4 ? ' …' : '') + ')' : '', hasBrand: sameBrand(x).length > 0,
+        onSave: () => { const more = sameBrand(x); const s2 = Object.assign({}, saved, { [k]: val }); more.forEach((y) => { s2[gKey(y.cat, y.sub)] = val; });
+          if (more.length) grpSaveMany([[x.cat, x.sub, val]].concat(more.map((y) => [y.cat, y.sub, val])), x.brand, val); else grpSave(x.cat, x.sub, val);
+          this.setState({ saved: s2 }); } };
     });
-    const left = items.filter((x) => !saved[x.id]);
+    const left = items.filter((x) => saved[gKey(x.cat, x.sub)] == null);
     const sum = left.reduce((s, x) => s + x.amt, 0);
     const FCD = E.FCD;
     const fcRows = FCD.map((x) => { const sim = x.c === 'SIM', uo = !!x.unitsOnly; const f = (v) => (sim || uo) ? String(Math.round(v)) : fmt(v); const u = sim ? ' ซิม' : (uo ? ' ชิ้น' : '');
@@ -2300,7 +2314,12 @@ class Component extends DCLogic {
     const gName = (g) => g === '' ? 'ยังไม่จัดกลุ่ม' : g;
     const gview = { chips: gOrder.map((g) => { const rows = GMD.filter((r) => r[2] === g); const on = gPick === g; return { label: gName(g) + ' (' + rows.length + ')', on: on ? 'true' : 'false', bg: on ? (g === '' ? '#c8100a' : '#121212') : '#ffffff', fg: on ? '#ffffff' : (g === '' ? '#c8100a' : '#121212'), pick: () => this.setState({ gPick: g }) }; }),
       title: gName(gPick), isNone: gPick === '',
-      rows: GMD.filter((r) => r[2] === gPick).sort((a, b) => b[4] - a[4] || b[3] - a[3]).map((r) => ({ cat: r[0], sub: r[1], u: fmt(r[3]), amt: fmt(r[4]) })),
+      rows: GMD.filter((r) => r[2] === gPick).sort((a, b) => b[4] - a[4] || b[3] - a[3]).map((r) => { const k = r[0] + '|' + r[1], rp = (this.state && this.state.rowPick) || {}, cur = r[2] || '', pk = rp[k] != null ? rp[k] : cur;
+        return { cat: r[0], sub: r[1], u: fmt(r[3]), amt: fmt(r[4]), can: canStore, pk, changed: pk !== cur,
+          opts: [{ v: '', l: 'ยังไม่จัดกลุ่ม (ยกเลิก)' }].concat(['iPhone','iPad','Mac','Apple Watch','BTB(APPLE)','BTB','Other'].concat(xg, ['ประกัน (นับแค่ยอดรวม)','ไม่นับ']).filter((g, i, a) => a.indexOf(g) === i).map((g) => ({ v: g, l: g }))).concat(cur && ['iPhone','iPad','Mac','Apple Watch','BTB(APPLE)','BTB','Other','ประกัน (นับแค่ยอดรวม)','ไม่นับ'].concat(xg).indexOf(cur) < 0 ? [{ v: cur, l: cur }] : []),
+          onPick: (e) => this.setState({ rowPick: Object.assign({}, rp, { [k]: e && e.target ? e.target.value : '' }) }),
+          onSave: () => grpSave(r[0], r[1], pk) }; }),
+      msg: (this.state && this.state.grpMsg) || '',
       tot: (() => { const rr = GMD.filter((r) => r[2] === gPick); return 'รวม ' + rr.length + ' รุ่น · ' + fmt(rr.reduce((t, r) => t + r[3], 0)) + ' ชิ้น · ' + fmt(rr.reduce((t, r) => t + r[4], 0)) + ' บาท'; })(),
       nNone: GMD.filter((r) => r[2] === '').length };
     const SID = E.BASE_ID;
@@ -3456,7 +3475,7 @@ window.Component = Component;
       run(fn, [auth.token].concat(args || [], [branch])).then((r) => {
         if (r && r.relogin) { logoutLocal('หมดเวลาเข้าระบบ เข้าใหม่อีกครั้ง'); return; }
         if (cb) cb(r);
-        if (r && r.ok && /^(savePaste|saveTargets|saveGroupRow)$/.test(fn)) reload(true);
+        if (r && r.ok && /^(savePaste|saveTargets|saveGroupRows?)$/.test(fn)) reload(true);
       }).catch((e) => { if (cb) cb({ ok: false, msg: e.message || String(e) }); });
     },
     logout() { const t = auth && auth.token; logoutLocal(''); if (t) run('logout', [t]).catch(() => {}); },
