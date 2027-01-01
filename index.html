@@ -2824,6 +2824,22 @@ class Component extends DCLogic {
       const note = (mode === 'u' ? 'เปลี่ยนตามคนที่เลือกด้านบน · ตัวเลขใหญ่ = คู่นั้นของวันนั้น เขียว = ถึงหรือเกินค่าทั้งเดือนของร้าน แดง = ต่ำกว่า · ตัวเล็ก = ตัวบน / ตัวล่าง' : 'ตัวเลขใหญ่ = ยอดบาทของตัวบน (ซิมใช้ยอด RC) · ตัวเล็ก = ยอดบาทของตัวล่าง')
         + (mode === 'b' && noBN.length ? ' · ไม่มียอดบาทในชีต: ' + noBN.join(', ') : '') + (noDN.length ? ' · ไม่มียอดรายวัน: ' + noDN.join(', ') : '');
       return { head: cols.map((c) => ({ n: c.p.name })), rows, foot, modes, note, h: 'KPI รายวัน · ' + (kw < 0 ? 'รวมทั้งร้าน' : ((ALLST[kw] || { n: '?' }).n)) + ' (' + E.G.rng + ')', snap: () => snapEl('kpiDay', 'KPI-รายวัน-' + (kw < 0 ? E.brId : ((ALLST[kw] || { n: '' }).n)), Math.max(700, 140 + cols.length * 150)), msg: snapMsgFor('kpiDay') }; })();
+    // ส่งให้บอตนิวัติ: ตารางรวม KPI (คีย์ KPI + Challenge/PC) ทั้งเดือน และวันล่าสุด รายคน
+    const botKx = (() => { try {
+      const dL = ND - 1, sm = (M, ks, d) => ks.reduce((a, k) => a + (M[k] ? (d == null ? M[k].reduce((x, y) => x + y, 0) : (M[k][d] || 0)) : 0), 0);
+      const ST = ALLST.filter((x) => x.i < E.NS && !stHid(x.i) && EXCL_ST.indexOf(String(x.id)) < 0);
+      const BTBD = E.BTBD || {}, BTBSM = E.BTBSM || {}, SIMD = E.SIMD || {};
+      const btbD = (bx, w) => { const ex = bx || [], o = Array(ND).fill(0); btbModels().forEach((m) => { if (ex.indexOf(m.k) >= 0) return; if (w < 0) { if (BTBD[m.k]) String(BTBD[m.k]).split(',').forEach((v, d) => { if (d < ND) o[d] += +v; }); } else (BTBSM[m.k] || []).forEach(([s0, d, n]) => { if (s0 === w && d < ND) o[d] += n; }); }); return o; };
+      const dayAB = (p, w) => { const KQ = E.kdQ(w), kq = Object.assign({}, KQ, { btbA: btbD(p.bx, w) }); Object.keys(SIMD).forEach((k) => { kq[k] = SIMD[k](w); }); if (w >= 0) { const ad = appinDay(w); if (ad) kq.appin = ad.slice(0, ND); }
+        const all = p.a.concat(p.b); all.forEach((k) => { if (k.indexOf('m:') === 0) kq[k] = mDayW(k.slice(2), w, ND); }); if (!all.every((k) => kq[k])) return null; if (p.unit === 'b') { const KB = E.kdB(w); return [Math.round(sm(KB, p.a, dL)), Math.round(sm(KB, p.b, dL))]; } return [sm(kq, p.a, dL), sm(kq, p.b, dL)]; };
+      const keys = (pairs || []).map((p0) => { const p = pkView(p0), st = pkCalc(p, -1); let sd = null; try { sd = dayAB(p, -1); } catch (e) {}
+        return { n: p.name, tg: st.tg, money: !!st.money, baht: !!st.baht, unit: pkUnit(p), s: [st.a, st.b], sd, w: ST.map((x) => { const q = pkCalc(p, x.i); return [q.a, q.b]; }), wd: ST.map((x) => { try { return dayAB(p, x.i); } catch (e) { return null; } }) }; });
+      const ch = (chs || []).map((c) => { const days = chDays(c), ws = c.type === 'store' ? (c.whats || []) : [c.what], u = c.unit === 'b' ? 'b' : 'u', inDay = days.indexOf(dL) >= 0;
+        const end = String(c.to || ''), left = end.slice(0, 7) === E.curKey ? Math.max(0, (+end.slice(8)) - E.nD) + (inDay ? 1 : 0) : null;
+        const done = (i) => days.reduce((t, d) => t + chVal(ws, u, d, i), 0), today = (i) => inDay ? chVal(ws, u, dL, i) : 0;
+        return { n: c.name, store: c.type === 'store', unit: u, tg: +c.tg || 0, left, inDay, s: done(), sd: today(), w: ST.map((x) => c.type === 'store' ? null : (c.who && c.who[x.i] != null ? [+c.who[x.i] || 0, done(x.i), today(x.i)] : null)) }; });
+      return { v: 1, ym: E.curKey, day: ND, nM: E.nM, staff: ST.map((x) => [String(x.id || ''), x.n]), keys, ch };
+    } catch (e) { return { v: 1, err: String(e && e.message || e) }; } })();
     const demo = (() => { const DMM = E.DMM, DMW = E.DMW, nD = ND, TGD = E.TGD;
       const who = (this.state && this.state.dmWho != null) ? this.state.dmWho : -1, by = (this.state && this.state.dmBy) || 'm';
       const tot = (M, i) => M.reduce((a, r) => a + (i == null ? r.reduce((x, y) => x + y, 0) : r[i]), 0);
@@ -3450,7 +3466,7 @@ class Component extends DCLogic {
       const cats = CATS.map((n) => ({ n, on: n === cat ? 'true' : 'false', bg: n === cat ? '#121212' : '#ffffff', fg: n === cat ? '#ffffff' : '#121212', pick: () => this.setState({ prodCat: n, macPend: {} }) }));
       return { cat, OTH, rng: '1–' + last + MM, upto: 'สัปดาห์ที่ยังไม่จบเทียบปีก่อนวันเดียวกัน (ถึงวันที่ ' + last + ')', rule: 'กลุ่มรุ่น' + RULE[cat] + ', ชื่อที่ไม่เข้ากลุ่มไหน = ' + OTH + ' (ขึ้นเฉพาะตอนมียอด ยอดรวมไม่หาย)', title: cat + ' · ' + E.monFull + ' ' + E.yLab, snapLab: 'บันทึกหน้า ' + cat + ' เป็นรูป', cats, cards, bars, weeks, fams, fbars, unm, isAdm, segs, say, modes, unitLab: mode === 'u' ? UN : 'บาท', snap: () => snapEl('prodMac', cat.replace(/ /g, '') + '-' + E.brId, 980), msg: snapMsgFor('prodMac') }; })();
     return {
-      G: E.G, ovFoot: E.ovFoot, ovDays: E.ovDays, ovDayFoot: E.ovDayFoot, dayTgM: E.dayTgM, kd, pending, chips, me, pk, all, cv, isAll, allLines, lineName, isOne: !isAll, roles, roleNote, sumBox, fcRows, rr, hot, isAttach: aSub==='attach', isAnal: cur==='anal', anaMenu, ins, isSum: aSub==='sum', isSit: aSub==='sit', sit, isForecast: aSub==='attach', isRunrate: aSub==='runrate', rrNote, stock, isTradein: cur==='tradein', isDemo: aSub==='demo', demo, isProd: aSub==='prod', prod, ti, isTraffic: aSub==='traffic', isUlt: aSub==='ult', ult, isAction: aSub==='action', actp, sched, isSched: cur==='setup' && setCur==='sched', trYoy, trY, vd, alRows, alFcIphone, perModes, perDays, per, trModes, trHours, trRows, trTot, trDays, trSum, showMore, moreStr: showMore ? 'true' : 'false', moreBtn: showMore ? 'ซ่อนรายละเอียด' : 'ดู KPI และเทียบเดือนก่อน', toggleMore: () => this.setState({ more: !showMore }),
+      G: E.G, ovFoot: E.ovFoot, ovDays: E.ovDays, ovDayFoot: E.ovDayFoot, dayTgM: E.dayTgM, kd, botKx, pending, chips, me, pk, all, cv, isAll, allLines, lineName, isOne: !isAll, roles, roleNote, sumBox, fcRows, rr, hot, isAttach: aSub==='attach', isAnal: cur==='anal', anaMenu, ins, isSum: aSub==='sum', isSit: aSub==='sit', sit, isForecast: aSub==='attach', isRunrate: aSub==='runrate', rrNote, stock, isTradein: cur==='tradein', isDemo: aSub==='demo', demo, isProd: aSub==='prod', prod, ti, isTraffic: aSub==='traffic', isUlt: aSub==='ult', ult, isAction: aSub==='action', actp, sched, isSched: cur==='setup' && setCur==='sched', trYoy, trY, vd, alRows, alFcIphone, perModes, perDays, per, trModes, trHours, trRows, trTot, trDays, trSum, showMore, moreStr: showMore ? 'true' : 'false', moreBtn: showMore ? 'ซ่อนรายละเอียด' : 'ดู KPI และเทียบเดือนก่อน', toggleMore: () => this.setState({ more: !showMore }),
       groups: ['Mac','iPad','iPhone','Apple Watch','BTB(APPLE)','BTB','Other'].concat(xg, ['ประกัน (นับแค่ยอดรวม)','ไม่นับ']), newGroup,
       hasPending: left.length > 0, pendingCount: left.length, pendingSum: sum.toLocaleString('en-US'),
       goMap: () => this.setState({ tab: 'setup', setSub: 'map' }),
@@ -3762,7 +3778,7 @@ window.Component = Component;
         });
         } finally { window.scrollTo = sc; }
         if (!views.length) return;
-        const snap = { asOf: E.asOf, views }, js = JSON.stringify(snap);
+        const snap = { asOf: E.asOf, views, kx: base.vals.botKx || null }, js = JSON.stringify(snap);
         let h = 0; for (let i = 0; i < js.length; i++) h = (h * 31 + js.charCodeAt(i)) | 0;
         const hk = 'cmd_snap_' + branch; try { if (localStorage.getItem(hk) === String(h)) return; } catch (e) {}
         run('saveBotSnap', [auth.token, js, branch]).then((r) => { if (r && r.ok) { try { localStorage.setItem(hk, String(h)); } catch (e) {} } }).catch(() => {});
