@@ -3585,6 +3585,53 @@ window.Component = Component;
     const at = (e) => { const t = e.target && e.target.closest ? e.target.closest('[data-tip]') : null, v = t ? t.getAttribute('data-tip') : ''; if (v) show(v, e.clientX, e.clientY); else hide(); };
     document.addEventListener('mousemove', at, { passive: true }); document.addEventListener('click', at); window.addEventListener('scroll', hide, { passive: true }); })();
 
+
+  // ---------- ปุ่มกล้องทุกการ์ด: วางปุ่ม 📷 ลอยไว้มุมขวาบนของทุกการ์ด/ตาราง ที่ยังไม่มีปุ่มถ่ายรูปเอง ----------
+  // ปุ่มอยู่ในชั้นแยก (ไม่แตะหน้าเว็บ) กดแล้วทำรูปการ์ดนั้นแบบเต็ม (เหมือนปุ่มถ่ายรูปเดิม)
+  (function () {
+    const TXT = 'input:not([type]),input[type=text],input[type=search],input[type=date],input[type=number],textarea';
+    let layer = null, busy = false, tm = null;
+    const isCard = (el) => { if (!el || el.nodeType !== 1) return false; const t = el.tagName; if (t === 'TABLE') return true; if (t !== 'DIV' && t !== 'SECTION' && t !== 'ARTICLE') return false;
+      const cs = getComputedStyle(el), bw = parseFloat(cs.borderTopWidth) || 0, r = parseFloat(cs.borderTopLeftRadius) || 0, sh = cs.boxShadow && cs.boxShadow !== 'none', bg = cs.backgroundColor;
+      const tinted = bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent' && bg !== 'rgb(255, 255, 255)';
+      if (!((bw > 0 && cs.borderTopStyle !== 'none') || sh || (tinted && r >= 8))) return false;
+      const w = el.offsetWidth, h = el.offsetHeight; return w >= 240 && h >= 90; };
+    const skip = (el) => el.querySelector('.snapBtn') || el.closest('nav') || el.querySelectorAll(TXT).length > 2 || !el.offsetParent;
+    const collect = (root, out) => { for (const ch of root.children) { if (ch.tagName === 'SCRIPT' || ch.tagName === 'STYLE' || ch.tagName === 'NAV') continue;
+        if (isCard(ch)) { const tall = ch.offsetHeight > window.innerHeight * 1.5, sub = []; if (tall && ch.tagName !== 'TABLE') collect(ch, sub);
+          if (sub.length) out.push(...sub); else if (!skip(ch)) out.push(ch); else if (ch.tagName !== 'TABLE' && (tall || !ch.querySelector('.snapBtn'))) collect(ch, out); }
+        else if (ch.tagName !== 'TABLE') collect(ch, out); } };
+    const nameOf = (el) => { const h = el.querySelector('h1,h2,h3,h4,caption,th,b,strong,p'); const t = (h ? h.textContent : el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40); return ('Command-' + (t || 'การ์ด')).replace(/[\\/:*?"<>|]/g, ''); };
+    const shot = (el) => { if (busy) return; busy = true; toast('กำลังทำรูป...');
+      const done = (m) => { busy = false; if (m) toast(m); };
+      const go = () => { const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:0;top:0;z-index:-1;opacity:0;background:#ffffff;pointer-events:none'; box.setAttribute('data-snapbox', '1');
+        const c = el.cloneNode(true); c.removeAttribute('id'); box.appendChild(c); document.body.appendChild(box);
+        const sCv = el.querySelectorAll('canvas'), dCv = c.querySelectorAll('canvas'); sCv.forEach((cv, i) => { try { dCv[i].getContext('2d').drawImage(cv, 0, 0); } catch (x) {} });
+        const fullW = Math.ceil(Math.max(el.scrollWidth, el.offsetWidth, ...Array.from(el.querySelectorAll('*')).map((n) => n.scrollWidth || 0)));
+        c.style.width = fullW + 'px'; c.style.maxWidth = 'none'; c.style.boxSizing = 'border-box'; c.style.margin = '0';
+        c.querySelectorAll('.snapBtn').forEach((n) => { n.style.display = 'none'; });
+        [c].concat(Array.from(c.querySelectorAll('*'))).forEach((n) => { const cs = getComputedStyle(n); if (cs.position === 'sticky') n.style.position = 'static'; if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible' || cs.maxHeight !== 'none') { n.style.overflow = 'visible'; n.style.maxHeight = 'none'; } });
+        const W = Math.ceil(Math.max(fullW, c.scrollWidth, ...Array.from(c.querySelectorAll('*')).map((n) => n.scrollWidth || 0))); c.style.width = W + 'px';
+        const H = Math.ceil(Math.max(c.scrollHeight, c.getBoundingClientRect().height)), sc = Math.max(1, Math.min(2, Math.sqrt(15000000 / (W * H))));
+        const end = () => { try { box.remove(); } catch (x) {} };
+        window.html2canvas(c, { scale: sc, backgroundColor: '#ffffff', width: W, height: H, windowWidth: W + 40, windowHeight: H + 40, scrollX: 0, scrollY: 0, x: c.getBoundingClientRect().left + window.scrollX, y: c.getBoundingClientRect().top + window.scrollY,
+          onclone: (d) => { const bx = d.querySelector('[data-snapbox]'); if (bx) { bx.style.opacity = '1'; bx.style.zIndex = '2147483647'; } } })
+          .then((cv) => { end(); cv.toBlob((bl) => { const fn = nameOf(el) + '.png', f = new File([bl], fn, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: fn }).then(() => done(''), () => done(''));
+            else { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); done('บันทึกรูปแล้ว'); } }, 'image/png'); }, () => { end(); done('ทำรูปไม่ได้ ลองใหม่อีกครั้ง'); }); };
+      if (window.html2canvas) go(); else { const s2 = document.createElement('script'); s2.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'; s2.onload = go; s2.onerror = () => done('ทำรูปไม่ได้ ลองใหม่อีกครั้ง'); document.head.appendChild(s2); } };
+    const refresh = () => { tm = null; const app = document.getElementById('app'); if (!app || app.style.display === 'none' || !app.offsetParent && app !== document.body) { if (layer) layer.innerHTML = ''; return; }
+      if (!layer) { layer = document.createElement('div'); layer.id = 'snapLayer'; layer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;z-index:40'; document.body.appendChild(layer); }
+      const cards = []; collect(app, cards); const sx = window.scrollX, sy = window.scrollY;
+      while (layer.children.length < cards.length) { const b = document.createElement('button'); b.type = 'button'; b.className = 'snapFloat'; b.textContent = '📷'; b.setAttribute('aria-label', 'ถ่ายรูปการ์ดนี้');
+        b.style.cssText = 'position:absolute;width:34px;height:34px;padding:0;border:1px solid #c4ccd1;border-radius:17px;background:rgba(255,255,255,.92);font-size:16px;line-height:32px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)';
+        b.addEventListener('click', (e) => { e.stopPropagation(); if (b.__el) shot(b.__el); }); layer.appendChild(b); }
+      Array.from(layer.children).forEach((b, i) => { const el = cards[i]; if (!el) { b.style.display = 'none'; b.__el = null; return; } const r = el.getBoundingClientRect(); b.__el = el; b.style.display = ''; b.style.top = (r.top + sy + 4) + 'px'; b.style.left = (r.right + sx - 40) + 'px'; b.title = 'ถ่ายรูป: ' + nameOf(el).slice(8); }); };
+    const later = () => { if (tm) clearTimeout(tm); tm = setTimeout(refresh, 350); };
+    const start = () => { const app = document.getElementById('app'); if (!app) return setTimeout(start, 500); new MutationObserver(later).observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'open'] }); window.addEventListener('resize', later); document.addEventListener('toggle', later, true); later(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+
   // ---------- ดูย้อนหลัง: เลือกปีกับเดือน แล้วคำนวณทุกหน้าใหม่เหมือนเป็นเดือนนั้น ----------
   let viewYm = '';
   const MTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
