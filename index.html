@@ -2831,14 +2831,13 @@ class Component extends DCLogic {
       const BTBD = E.BTBD || {}, BTBSM = E.BTBSM || {}, SIMD = E.SIMD || {};
       const btbD = (bx, w) => { const ex = bx || [], o = Array(ND).fill(0); btbModels().forEach((m) => { if (ex.indexOf(m.k) >= 0) return; if (w < 0) { if (BTBD[m.k]) String(BTBD[m.k]).split(',').forEach((v, d) => { if (d < ND) o[d] += +v; }); } else (BTBSM[m.k] || []).forEach(([s0, d, n]) => { if (s0 === w && d < ND) o[d] += n; }); }); return o; };
       const dayAB = (p, w) => { const KQ = E.kdQ(w), kq = Object.assign({}, KQ, { btbA: btbD(p.bx, w) }); Object.keys(SIMD).forEach((k) => { kq[k] = SIMD[k](w); }); if (w >= 0) { const ad = appinDay(w); if (ad) kq.appin = ad.slice(0, ND); }
-        const all = p.a.concat(p.b); all.forEach((k) => { if (k.indexOf('m:') === 0) kq[k] = mDayW(k.slice(2), w, ND); }); if (!all.every((k) => kq[k])) return null; if (p.unit === 'b') { const KB = E.kdB(w); return [Math.round(sm(KB, p.a, dL)), Math.round(sm(KB, p.b, dL))]; } return [sm(kq, p.a, dL), sm(kq, p.b, dL)]; };
-      const keys = (pairs || []).map((p0) => { const p = pkView(p0), st = pkCalc(p, -1); let sd = null; try { sd = dayAB(p, -1); } catch (e) {}
-        return { n: p.name, tg: st.tg, money: !!st.money, baht: !!st.baht, unit: pkUnit(p), s: [st.a, st.b], sd, w: ST.map((x) => { const q = pkCalc(p, x.i); return [q.a, q.b]; }), wd: ST.map((x) => { try { return dayAB(p, x.i); } catch (e) { return null; } }) }; });
-      const ch = (chs || []).map((c) => { const days = chDays(c), ws = c.type === 'store' ? (c.whats || []) : [c.what], u = c.unit === 'b' ? 'b' : 'u', inDay = days.indexOf(dL) >= 0;
-        const end = String(c.to || ''), left = end.slice(0, 7) === E.curKey ? Math.max(0, (+end.slice(8)) - E.nD) + (inDay ? 1 : 0) : null;
-        const done = (i) => days.reduce((t, d) => t + chVal(ws, u, d, i), 0), today = (i) => inDay ? chVal(ws, u, dL, i) : 0;
-        return { n: c.name, store: c.type === 'store', unit: u, tg: +c.tg || 0, left, inDay, s: done(), sd: today(), w: ST.map((x) => c.type === 'store' ? null : (c.who && c.who[x.i] != null ? [+c.who[x.i] || 0, done(x.i), today(x.i)] : null)) }; });
-      return { v: 1, ym: E.curKey, day: ND, nM: E.nM, staff: ST.map((x) => [String(x.id || ''), x.n]), keys, ch };
+        const all = p.a.concat(p.b); all.forEach((k) => { if (k.indexOf('m:') === 0) kq[k] = mDayW(k.slice(2), w, ND); }); if (!all.every((k) => kq[k])) return null; const M = p.unit === 'b' ? E.kdB(w) : kq, r = (v) => p.unit === 'b' ? Math.round(v) : Math.round(v * 100) / 100; return [Array.from({ length: ND }, (_, d) => r(sm(M, p.a, d))), Array.from({ length: ND }, (_, d) => r(sm(M, p.b, d)))]; };
+      const keys = (pairs || []).map((p0) => { const p = pkView(p0), st = pkCalc(p, -1); let ds = null; try { ds = dayAB(p, -1); } catch (e) {}
+        return { n: p.name, tg: st.tg, money: !!st.money, baht: !!st.baht, unit: pkUnit(p), s: [st.a, st.b], ds, w: ST.map((x) => { const q = pkCalc(p, x.i); return [q.a, q.b]; }), wds: ST.map((x) => { try { return dayAB(p, x.i); } catch (e) { return null; } }) }; });
+      const ch = (chs || []).map((c) => { const days = chDays(c), ws = c.type === 'store' ? (c.whats || []) : [c.what], u = c.unit === 'b' ? 'b' : 'u';
+        const done = (i) => days.reduce((t, d) => t + chVal(ws, u, d, i), 0), byDay = (i) => Array.from({ length: ND }, (_, d) => days.indexOf(d) >= 0 ? Math.round(chVal(ws, u, d, i)) : null);
+        return { n: c.name, store: c.type === 'store', unit: u, tg: +c.tg || 0, from: String(c.from || ''), to: String(c.to || ''), s: done(), ds: byDay(), w: ST.map((x) => c.type === 'store' ? null : (c.who && c.who[x.i] != null ? [+c.who[x.i] || 0, done(x.i)] : null)), wds: ST.map((x) => c.type === 'store' || !c.who || c.who[x.i] == null ? null : byDay(x.i)) }; });
+      return { v: 2, ym: E.curKey, day: ND, nM: E.nM, staff: ST.map((x) => [String(x.id || ''), x.n]), keys, ch };
     } catch (e) { return { v: 1, err: String(e && e.message || e) }; } })();
     const demo = (() => { const DMM = E.DMM, DMW = E.DMW, nD = ND, TGD = E.TGD;
       const who = (this.state && this.state.dmWho != null) ? this.state.dmWho : -1, by = (this.state && this.state.dmBy) || 'm';
@@ -3780,7 +3779,7 @@ window.Component = Component;
         if (!views.length) return;
         const snap = { asOf: E.asOf, views, kx: base.vals.botKx || null }, js = JSON.stringify(snap);
         let h = 0; for (let i = 0; i < js.length; i++) h = (h * 31 + js.charCodeAt(i)) | 0;
-        const hk = 'cmd_snap_' + branch; try { if (localStorage.getItem(hk) === String(h)) return; } catch (e) {}
+        const hk = 'cmd_snap3_' + branch; try { if (localStorage.getItem(hk) === String(h)) return; } catch (e) {}
         run('saveBotSnap', [auth.token, js, branch]).then((r) => { if (r && r.ok) { try { localStorage.setItem(hk, String(h)); } catch (e) {} } }).catch(() => {});
       } catch (e) { console.warn('botSnap', e); }
     }, 4000);
