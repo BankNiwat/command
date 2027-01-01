@@ -3710,13 +3710,13 @@ window.Component = Component;
   const hasBlock = (v) => typeof v !== 'string' && v.kids.some((k) => typeof k !== 'string' && (BLOCK[k.tag] || hasBlock(k)));
   function cardsOf(tree, label) {
     const cards = []; let cur = null;
-    const add = (ln) => { if (/^เข้าสู่ระบบเป็น/.test(ln[0])) return; if (!cur) { cur = { t: label, L: [] }; cards.push(cur); } if (cur.L.length < 28) cur.L.push(ln); };
+    const add = (ln) => { if (/^เข้าสู่ระบบเป็น/.test(ln[0])) return; if (!cur) { cur = { t: label, L: [] }; cards.push(cur); } if (cur.L.length < 80) cur.L.push(ln); };
     const walk = (v) => {
       if (typeof v === 'string') { const t = clean(v); if (t) add([t]); return; }
       if (NOTXT[v.tag] || (v.attrs && (v.attrs.hidden === true || /display:\s*none/.test(String(v.attrs.style || ''))))) return;
       if (/^h[1-4]$/.test(v.tag)) { const t = clean(vtxt(v)); if (t) { cur = { t, L: [] }; cards.push(cur); } return; }
       if (v.tag === 'table') { const rows = []; const tr = (x) => { if (typeof x === 'string') return; if (x.tag === 'tr') rows.push(x.kids.filter((c) => typeof c !== 'string' && /^t[hd]$/.test(c.tag)).map((c) => clean(vtxt(c, true)))); else x.kids.forEach(tr); }; tr(v);
-        rows.filter((r) => r.some(Boolean)).slice(0, 26).forEach((r) => add(r.length > 1 ? [r[0], r.slice(1).filter(Boolean).join(' · ')] : [r[0]])); return; }
+        rows.filter((r) => r.some(Boolean)).slice(0, 34).forEach((r) => add(r.length > 1 ? [r[0], r.slice(1).filter(Boolean).join(' · ')] : [r[0]])); return; }
       if (!hasBlock(v)) { const t = clean(vtxt(v)); if (t) add([t]); return; }
       v.kids.forEach(walk);
     };
