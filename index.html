@@ -3591,15 +3591,19 @@ window.Component = Component;
   (function () {
     const TXT = 'input:not([type]),input[type=text],input[type=search],input[type=date],input[type=number],textarea';
     let layer = null, busy = false, tm = null;
-    const isCard = (el) => { if (!el || el.nodeType !== 1) return false; const t = el.tagName; if (t === 'TABLE') return true; if (t !== 'DIV' && t !== 'SECTION' && t !== 'ARTICLE') return false;
+    const isCard = (el) => { if (!el || el.nodeType !== 1) return false; const t = el.tagName; if (t === 'TABLE') return el.rows && el.rows.length >= 3 && el.offsetWidth >= 240; if (t !== 'DIV' && t !== 'SECTION' && t !== 'ARTICLE') return false;
       const cs = getComputedStyle(el), bw = parseFloat(cs.borderTopWidth) || 0, r = parseFloat(cs.borderTopLeftRadius) || 0, sh = cs.boxShadow && cs.boxShadow !== 'none', bg = cs.backgroundColor;
       const tinted = bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent' && bg !== 'rgb(255, 255, 255)';
       if (!((bw > 0 && cs.borderTopStyle !== 'none') || sh || (tinted && r >= 8))) return false;
-      const w = el.offsetWidth, h = el.offsetHeight; return w >= 240 && h >= 90; };
-    const skip = (el) => el.querySelector('.snapBtn') || el.closest('nav') || el.querySelectorAll(TXT).length > 2 || !el.offsetParent;
+      const w = el.offsetWidth, h = el.offsetHeight; return w >= 300 && h >= 140; };
+    const skip = (el) => el.querySelector('button.snapBtn') || el.closest('nav') || el.querySelectorAll(TXT).length > 2 || !el.offsetParent;
+    let covered = [];
+    const isCov = (el) => covered.some((c) => c === el || c.contains(el) || el.contains(c));
     const collect = (root, out) => { for (const ch of root.children) { if (ch.tagName === 'SCRIPT' || ch.tagName === 'STYLE' || ch.tagName === 'NAV') continue;
-        if (isCard(ch)) { const tall = ch.offsetHeight > window.innerHeight * 1.5, sub = []; if (tall && ch.tagName !== 'TABLE') collect(ch, sub);
-          if (sub.length) out.push(...sub); else if (!skip(ch)) out.push(ch); else if (ch.tagName !== 'TABLE' && (tall || !ch.querySelector('.snapBtn'))) collect(ch, out); }
+        const inCov = covered.some((c) => c === ch || c.contains(ch)), hasCov = covered.some((c) => ch.contains(c));
+        if (inCov) continue; // การ์ดที่มีปุ่มถ่ายรูปของเดิมแล้ว ไม่ต้องใส่ซ้ำ
+        if (isCard(ch)) { const tall = ch.offsetHeight > window.innerHeight * 1.5, sub = []; if ((tall || hasCov) && ch.tagName !== 'TABLE') collect(ch, sub);
+          if (sub.length || hasCov) out.push(...sub); else if (!skip(ch)) out.push(ch); else if (ch.tagName !== 'TABLE') collect(ch, out); }
         else if (ch.tagName !== 'TABLE') collect(ch, out); } };
     const nameOf = (el) => { const h = el.querySelector('h1,h2,h3,h4,caption,th,b,strong,p'); const t = (h ? h.textContent : el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40); return ('Command-' + (t || 'การ์ด')).replace(/[\\/:*?"<>|]/g, ''); };
     const shot = (el) => { if (busy) return; busy = true; toast('กำลังทำรูป...');
@@ -3622,11 +3626,12 @@ window.Component = Component;
       if (window.html2canvas) go(); else { const s2 = document.createElement('script'); s2.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'; s2.onload = go; s2.onerror = () => done('ทำรูปไม่ได้ ลองใหม่อีกครั้ง'); document.head.appendChild(s2); } };
     const refresh = () => { tm = null; const app = document.getElementById('app'); if (!app || app.style.display === 'none' || !app.offsetParent && app !== document.body) { if (layer) layer.innerHTML = ''; return; }
       if (!layer) { layer = document.createElement('div'); layer.id = 'snapLayer'; layer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;z-index:40'; document.body.appendChild(layer); }
+      covered = Array.from(app.querySelectorAll('button.snapBtn')).map((b) => { let e = b.parentElement; while (e && e !== app && !e.id) e = e.parentElement; return e && e !== app ? e : null; }).filter(Boolean);
       const cards = []; collect(app, cards); const sx = window.scrollX, sy = window.scrollY;
-      while (layer.children.length < cards.length) { const b = document.createElement('button'); b.type = 'button'; b.className = 'snapFloat'; b.textContent = '📷'; b.setAttribute('aria-label', 'ถ่ายรูปการ์ดนี้');
-        b.style.cssText = 'position:absolute;width:34px;height:34px;padding:0;border:1px solid #c4ccd1;border-radius:17px;background:rgba(255,255,255,.92);font-size:16px;line-height:32px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)';
+      while (layer.children.length < cards.length) { const b = document.createElement('button'); b.type = 'button'; b.className = 'snapFloat'; b.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13.5" r="3.5"></circle></svg>'; b.setAttribute('aria-label', 'บันทึกการ์ดนี้เป็นรูป');
+        b.style.cssText = 'position:absolute;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid #9aa7ae;border-radius:18px;background:#fff;color:#121212;cursor:pointer';
         b.addEventListener('click', (e) => { e.stopPropagation(); if (b.__el) shot(b.__el); }); layer.appendChild(b); }
-      Array.from(layer.children).forEach((b, i) => { const el = cards[i]; if (!el) { b.style.display = 'none'; b.__el = null; return; } const r = el.getBoundingClientRect(); b.__el = el; b.style.display = ''; b.style.top = (r.top + sy + 4) + 'px'; b.style.left = (r.right + sx - 40) + 'px'; b.title = 'ถ่ายรูป: ' + nameOf(el).slice(8); }); };
+      Array.from(layer.children).forEach((b, i) => { const el = cards[i]; if (!el) { b.style.display = 'none'; b.__el = null; return; } const r = el.getBoundingClientRect(); b.__el = el; b.style.display = 'inline-flex'; b.style.top = (r.top + sy + 4) + 'px'; b.style.left = (r.right + sx - 40) + 'px'; b.title = 'ถ่ายรูป: ' + nameOf(el).slice(8); }); };
     const later = () => { if (tm) clearTimeout(tm); tm = setTimeout(refresh, 350); };
     const start = () => { const app = document.getElementById('app'); if (!app) return setTimeout(start, 500); new MutationObserver(later).observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'open'] }); window.addEventListener('resize', later); document.addEventListener('toggle', later, true); later(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
