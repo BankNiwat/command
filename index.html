@@ -670,6 +670,14 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 <p style="margin:0 0 12px;font-size:13px;color:#4a555c">เว็บเก็บครบ 59 คอลัมน์ A ถึง BG</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{paste.save}}" style="font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:22px;cursor:pointer;border:0;background:#121212;color:#ffffff">{{paste.saveL}}</button><span role="status" style="margin-left:8px;font-size:14px;color:#c8100a">{{paste.msg}}</span><button type="button" onClick="{{paste.cancel}}" style="font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:22px;cursor:pointer;border:1px solid #9aa7ae;background:#ffffff;color:#121212">ยกเลิก</button></div>
 </sc-if>
+<div style="border:1px solid #d6dde1;border-radius:12px;padding:12px 16px;margin:20px 0 0;max-width:980px">
+<h3 style="font-size:18px;margin:0 0 2px">ข้อมูลที่มีในชีตตอนนี้</h3>
+<p style="margin:0 0 8px;font-size:13px;color:#4a555c">สีเขียว = มีข้อมูล (แตะค้างดูจำนวนแถวและแท็บ) · สีแดง = ยังไม่มี · สีเทา = ยังไม่ถึง</p>
+<sc-for list="{{paste.have}}" as="yr" hint-placeholder-count="3"><div style="margin:0 0 10px">
+<p style="margin:0 0 4px;font-size:15px;font-weight:700">{{yr.y}} <span style="font-weight:400;font-size:13px;color:#4a555c">{{yr.note}}</span></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:4px"><sc-for list="{{yr.ms}}" as="c" hint-placeholder-count="12"><div title="{{c.t}}" style="border:1px solid {{c.bd}};background:{{c.bg}};color:{{c.fg}};border-radius:8px;padding:4px 6px;font-size:12px;line-height:1.35"><b style="display:block;font-size:13px">{{c.m}}</b>{{c.v}}<span style="display:block;font-size:11px;opacity:.85">{{c.n}}</span></div></sc-for></div>
+</div></sc-for>
+</div>
 <div style="border-top:1px solid #d6dde1;margin:22px 0 0;padding-top:12px;font-size:14px;color:#4a555c;line-height:1.6">
 <p style="margin:0"><b style="color:#121212">ขึ้นเดือนใหม่:</b> พอวางข้อมูลวันที่ 1 ของเดือนใหม่ เดือนที่แล้วถูกย้ายไปเก็บที่ Last Month (ข้ามปีไป Last Year) ให้เอง ไม่ต้องย้ายเอง</p>
 <p style="margin:4px 0 0"><b style="color:#121212">แก้ย้อนหลัง:</b> ถ้ามีบิลเดือนก่อนแก้ ดึงเดือนนั้นทั้งเดือนมาวางใหม่ได้ ทับแค่เดือนนั้น</p>
@@ -2279,7 +2287,15 @@ class Component extends DCLogic {
         if (String(r[13] || '').trim().replace(/\.0+$/, '') !== E.brId) otherBr++; bills[String(r[16] || '').trim()] = 1; u += num(r[2]); b += num(r[4]); if (!String(r[42] || '').trim()) { noSt++; noStB += num(r[4]); } });
       const mk = Object.keys(mons).sort(), lab = (k) => E.MN[+k.slice(5) - 1] + ' ' + k.slice(0, 4), dk = Object.keys(days).map(Number).sort((a, c) => a - c);
       return { rows, n: rows.length, bills: Object.keys(bills).length, u, b, noDate, otherBr, noSt, noStB, mk, lab, dk }; })();
-    const paste = { isEmpty: ps === 'empty', isPreview: ps === 'preview', isSaved: ps === 'saved',
+    const haveM = (() => { const R = E.R || { d: [], s: [] }, m = {}; for (let i = 0; i < R.d.length; i++) { const k = 200000 + Math.floor(R.d[i] / 100); const o = m[k] || (m[k] = { n: 0, b: 0 }); o.n++; o.b += +R.s[i] || 0; }
+      const now = new Date(), nY = +now.toLocaleString('en-US', { timeZone: 'Asia/Bangkok', year: 'numeric' }), nM = +now.toLocaleString('en-US', { timeZone: 'Asia/Bangkok', month: 'numeric' });
+      const ys = Object.keys(m).map((k) => Math.floor(+k / 100)); ys.push(nY); const y0 = Math.max(Math.min(...ys), nY - 2), out = [];
+      for (let y = nY; y >= y0; y--) { const ms = []; for (let mo = 1; mo <= 12; mo++) { const o = m[y * 100 + mo], fut = y === nY && mo > nM, tab = (y === nY && mo === nM) ? 'DATA' : (y === nY ? 'Last Month' : 'Last Year');
+        ms.push({ m: E.MN[mo - 1], has: !!o, v: o ? (o.b >= 1e6 ? (o.b / 1e6).toFixed(1) + ' ล้าน' : fmt(o.b)) : (fut ? '–' : 'ไม่มี'), n: o ? fmt(o.n) + ' แถว' : '', t: o ? E.MN[mo - 1] + ' ' + y + ': ' + fmt(o.n) + ' แถว ' + fmt(o.b) + ' บาท (แท็บ ' + tab + ')' : E.MN[mo - 1] + ' ' + y + (fut ? ' ยังไม่ถึง' : ': ยังไม่มีข้อมูล'),
+          bg: o ? '#e7f4ea' : (fut ? '#f7f9fa' : '#fdecea'), fg: o ? '#1a7f37' : (fut ? '#9aa7ae' : '#c8100a'), bd: o ? '#1a7f37' : (fut ? '#e1e6e9' : '#f2b8b5') }); }
+        const miss = ms.filter((x, i) => !x.has && !(y === nY && i + 1 > nM)).map((x) => x.m); out.push({ y: String(y), ms, note: miss.length ? 'ยังไม่มี: ' + miss.join(', ') : 'ครบทุกเดือน' }); }
+      return out; })();
+    const paste = { isEmpty: ps === 'empty', isPreview: ps === 'preview', isSaved: ps === 'saved', have: haveM,
       real: pLines.length > 0, realTxt: pLines.length ? 'ที่วางมา ' + fmt(pLines.length) + ' แถว · ' + pCols + ' คอลัมน์' + (pCols >= 59 ? ' (ครบ A–BG)' : ' (ต้องมี 59 คอลัมน์ A–BG)') : '',
       onText: (e) => { const v = e && e.target ? e.target.value : ''; this.setState({ pRaw: v, ps: v.trim() ? 'preview' : 'empty' }); },
       demo: () => {}, save: () => { if (!pa || !pa.n) return; this.setState({ psMsg: 'กำลังบันทึก...' }); window.CMD.call('savePaste', [pa.rows], (res) => { if (res && res.ok) this.setState({ ps: 'saved', pRaw: '', psRes: res, psMsg: '' }); else this.setState({ psMsg: 'บันทึกไม่ได้: ' + ((res && res.msg) || 'ลองใหม่อีกครั้ง') }); }); }, cancel: () => this.setState({ ps: 'empty', pRaw: '', psRes: null, psMsg: '' }), msg: (this.state && this.state.psMsg) || '',
