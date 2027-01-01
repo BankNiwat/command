@@ -904,6 +904,14 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 <div style="margin:10px 0 0;border-top:1px solid #e3ecf0;padding-top:6px">
 <p style="margin:0 0 4px;font-size:13px;font-weight:600;color:#4a555c">รายพนักงาน</p>
 <sc-for list="{{p.rank}}" as="r" hint-placeholder-count="9">
+<sc-if value="{{r.multi}}" hint-placeholder-val="{{false}}"><div style="padding:8px 0 6px;border-bottom:1px solid #eef2f4">
+<div style="display:flex;align-items:baseline;gap:6px;margin:0 0 4px;font-size:15px"><span style="color:#4a555c;min-width:22px">{{r.no}}</span><b>{{r.label}}</b></div>
+<sc-for list="{{r.items}}" as="it" hint-placeholder-count="2"><div style="padding:4px 0 4px 28px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="font-size:13px;color:#4a555c;line-height:1.35">{{it.lab}}</span><span style="display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap"><b style="font-size:15px;color:{{it.c}}">{{it.v}}</b><span style="font-size:{{it.needSz}};font-weight:700;line-height:1;color:{{it.needC}}">{{it.need}}</span></span></div>
+<div style="position:relative;height:8px;background:#e3ecf0;border-radius:4px;margin:5px 0 2px"><div style="height:100%;width:{{it.w}};background:{{it.c}};border-radius:4px"></div><div style="position:absolute;top:-3px;bottom:-3px;left:{{it.tw}};width:2px;background:{{it.tc}}"></div></div>
+</div></sc-for>
+</div></sc-if>
+<sc-if value="{{r.single}}" hint-placeholder-val="{{true}}">
 <div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px">
 <span style="flex:0 0 22px;color:#4a555c">{{r.no}}</span>
 <span style="flex:0 0 78px;white-space:nowrap">{{r.label}}</span>
@@ -911,6 +919,7 @@ div[style*="max-width:760px"][style*="padding:20px"]{padding:14px!important}
 <span style="flex:0 0 auto;min-width:56px;text-align:right;font-weight:700;color:{{r.c}}">{{r.v}}</span><span style="flex:0 0 auto;font-size:12px;color:#4a555c;white-space:nowrap">{{r.x2}}</span>
 <span style="flex:0 0 auto;min-width:72px;white-space:nowrap;font-size:{{r.needSz}};font-weight:700;line-height:1;color:{{r.needC}}">{{r.need}}</span>
 </div>
+</sc-if>
 </sc-for>
 </div>
 </sc-if>
@@ -2066,7 +2075,10 @@ class Component extends DCLogic {
         calc: (full ? p.a.map((k) => PN[k]).join(' + ') + ' ' : '') + (r.money ? fmt(r.a) + ' บาท' : r.a) + ' ÷ ' + (full ? p.b.map((k) => PN[k]).join(' + ') + ' ' : '') + r.b + (full ? '' : ' ชิ้น'),
         cmp, cmpC: below ? '#c8100a' : '#1a7f37', tgTxt, calcA: r.money ? fmt(r.a) : String(r.a), calcB: String(r.b),
         hasAlt: !!p0.alt, tabs: pkTabs(p0), hasRank: full && !per, rank: (full && !per) ? sales.map((x, i) => { const q = pkCalc(p, i); return { i, q }; }).sort((x, y) => (y.q.v == null ? -1 : y.q.v) - (x.q.v == null ? -1 : x.q.v)).map(({ i, q }, n) => { const lo = q.v != null && st.v != null && q.v < st.v;
-          return { no: q.v == null ? '' : (n + 1) + '.', label: SN[i], v: pkFmt(q), x2: xsOf(p).map((x) => pkFmt(pkCalc({ a: x.a, b: p.b, tg: '', bx: p.bx }, i))).join(' · '), need: pkNeed(p, q, st, true), needC: q.v != null && st.v != null && q.v >= st.v ? '#1a7f37' : (lo ? '#c8100a' : '#6b7378'), needSz: q.v != null && st.v != null && q.v >= st.v ? '18px' : '13px', sub: q.v == null ? 'ไม่มียอดตัวล่าง' : (q.money ? fmt(q.a) + ' ÷ ' + q.b : q.a + ' ÷ ' + q.b), c: q.v == null ? '#6b7378' : (lo ? '#c8100a' : '#2e6f8e'), w: q.v == null ? '0%' : pos(q.v), tw: st.v == null ? '0%' : pos(st.v) }; }) : [] }; };
+          const xsR = xsOf(p), multi = xsR.length > 0, lab0 = p.a.map((k) => PN[k]).join(' + ') + (xsR.some((x) => x.b && x.b.length) ? ' ต่อ ' + p.b.map((k) => PN[k]).join(' + ') : '');
+          const mk = (pp, qq, ss, lab) => { const lo2 = qq.v != null && ss.v != null && qq.v < ss.v, hit = qq.v != null && ss.v != null && qq.v >= ss.v; return { lab, v: pkFmt(qq), c: qq.v == null ? '#6b7378' : (lo2 ? '#c8100a' : '#2e6f8e'), w: qq.v == null ? '0%' : pos(qq.v), tw: ss.v == null || qq.money ? '0%' : pos(ss.v), tc: ss.v == null || qq.money ? 'transparent' : '#121212', need: pkNeed(pp, qq, ss, true), needC: hit ? '#1a7f37' : (lo2 ? '#c8100a' : '#6b7378'), needSz: hit ? '17px' : '12px', sub: qq.v == null ? 'ไม่มียอดตัวล่าง' : (qq.money ? fmt(qq.a) + ' ÷ ' + qq.b : qq.a + ' ÷ ' + qq.b) }; };
+          const items = multi ? [mk(p, q, st, lab0)].concat(xsR.map((x) => { const px = { a: x.a, b: x.b && x.b.length ? x.b : p.b, tg: '', bx: p.bx }; return mk(px, pkCalc(px, i), pkStore(px), x.a.map((k) => PN[k]).join(' + ') + (x.b && x.b.length ? ' ต่อ ' + x.b.map((k) => PN[k]).join(' + ') : '')); })) : [];
+          return { multi, single: !multi, items, no: q.v == null ? '' : (n + 1) + '.', label: SN[i], v: pkFmt(q), x2: '', need: pkNeed(p, q, st, true), needC: q.v != null && st.v != null && q.v >= st.v ? '#1a7f37' : (lo ? '#c8100a' : '#6b7378'), needSz: q.v != null && st.v != null && q.v >= st.v ? '18px' : '13px', sub: q.v == null ? 'ไม่มียอดตัวล่าง' : (q.money ? fmt(q.a) + ' ÷ ' + q.b : q.a + ' ÷ ' + q.b), c: q.v == null ? '#6b7378' : (lo ? '#c8100a' : '#2e6f8e'), w: q.v == null ? '0%' : pos(q.v), tw: st.v == null ? '0%' : pos(st.v) }; }) : [] }; };
     const pkTog = (side, key) => () => { const cur = (ed[side] || []); const nx = cur.indexOf(key) >= 0 ? cur.filter((x) => x !== key) : cur.concat([key]); this.setState({ pkEd: Object.assign({}, ed, { [side]: nx }), pkErr: '' }); };
     const pkChips = (side) => PI.map(([k, l]) => { const on = !!ed && (ed[side] || []).indexOf(k) >= 0; return { label: l, on: on ? 'true' : 'false', bg: on ? '#121212' : '#ffffff', fg: on ? '#ffffff' : '#121212', tog: ed ? pkTog(side, k) : () => {} }; });
     const edCalc = ed ? pkCalc(ed) : null;
